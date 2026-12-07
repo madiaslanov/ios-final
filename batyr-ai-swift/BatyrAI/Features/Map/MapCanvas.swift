@@ -194,9 +194,12 @@ struct MapCanvas: UIViewRepresentable {
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
                 <style>
-                  html, body { margin:0; padding:0; width:100%; height:auto; background:transparent; overflow:hidden; touch-action:none; }
-                  #map { width:100%; background:transparent; touch-action:none; overflow:hidden; }
-                  #map > div { width:100% !important; margin:0 !important; padding:0 !important; overflow:hidden !important; }
+                  html, body { margin:0; padding:0; width:100%; height:auto; background:transparent; overflow:hidden; touch-action:manipulation; }
+                  #map { width:100%; background:transparent; touch-action:manipulation; }
+                  #map_holder { position:relative; }
+                  #map_inner { position:relative; z-index:1 !important; }
+                  #map_zoom { position:absolute; z-index:6 !important; overflow:hidden; touch-action:manipulation; }
+                  #map_outer, #map_access, #map_background { pointer-events:none; }
                 </style>
                 </head>
                 <body>
@@ -214,7 +217,7 @@ struct MapCanvas: UIViewRepresentable {
                 function styleBatyrMap() {
                   var root = document.getElementById('map');
                   if (!root) return 0;
-                  var svg = root.querySelector('svg');
+                  var svg = root.querySelector('#map_inner svg') || root.querySelector('svg');
                   if (!svg) return 0;
                   var info = window.simplemaps_countrymap_mapinfo;
                   var view = info && info.initial_view;
@@ -227,36 +230,25 @@ struct MapCanvas: UIViewRepresentable {
                   if (!(width > 2 && aspect > 0)) return 0;
                   var height = Math.round(width * aspect);
                   if (!(height > 40 && height <= width + 2)) return 0;
-                  svg.setAttribute('width', String(width));
-                  svg.setAttribute('height', String(height));
-                  svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-                  svg.style.display = 'block';
-                  svg.style.width = width + 'px';
-                  svg.style.height = height + 'px';
-                  svg.style.margin = '0';
-                  svg.style.padding = '0';
-                  svg.style.overflow = 'visible';
-                  svg.style.pointerEvents = 'auto';
-                  svg.style.touchAction = 'manipulation';
                   root.style.height = height + 'px';
-                  root.style.pointerEvents = 'auto';
-                  var holder = svg.parentNode;
-                  if (holder && holder.style) {
-                    holder.style.width = width + 'px';
-                    holder.style.height = height + 'px';
-                    holder.style.margin = '0';
-                    holder.style.padding = '0';
-                    holder.style.overflow = 'visible';
-                    holder.style.pointerEvents = 'auto';
-                    var siblings = holder.parentNode ? holder.parentNode.children : [];
-                    for (var s = 0; s < siblings.length; s++) {
-                      var sibling = siblings[s];
-                      if (sibling !== holder && String(sibling.id || '').indexOf('zoom') < 0) sibling.style.pointerEvents = 'none';
+                  var inner = document.getElementById('map_inner');
+                  var frame = document.getElementById('map_holder');
+                  if (frame) frame.style.height = height + 'px';
+                  if (inner) {
+                    inner.style.height = height + 'px';
+                    inner.style.pointerEvents = 'auto';
+                  }
+                  var zoom = document.getElementById('map_zoom');
+                  if (zoom) {
+                    var zoomSvg = zoom.querySelector('svg');
+                    var zoomWidth = zoomSvg ? parseFloat(zoomSvg.getAttribute('width')) : 0;
+                    var zoomHeight = zoomSvg ? parseFloat(zoomSvg.getAttribute('height')) : 0;
+                    if (zoomWidth > 2 && zoomHeight > 2) {
+                      zoom.style.width = zoomWidth + 'px';
+                      zoom.style.height = zoomHeight + 'px';
                     }
-                    var extras = holder.children;
-                    for (var c = 0; c < extras.length; c++) {
-                      if (extras[c] !== svg) extras[c].style.pointerEvents = 'none';
-                    }
+                    zoom.style.overflow = 'hidden';
+                    zoom.style.zIndex = '6';
                   }
                   if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.mapHeight) {
                     window.webkit.messageHandlers.mapHeight.postMessage(height);
