@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "design-mobile-apps": {
+      "commit": "f47b51b1bccec1eb6394709edd0230db0c32863f",
+      "computedHash": "ef64eb13dcd896f2c264aced259581b42d67b907860f18e714ae0a6fb695aac9",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
+      "source": "designed-by-ai/skills",
+      "sourceType": "github"
+    },
+    "ios-design": {
+      "computedHash": "bf6f8ac938352d92b8a1150f069c7c0a8ae4d9e18feccacc81862e2e7c72ebdb",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
+      "wellKnownDigest": "sha256:ae3d720aa60c1655c3dae48bc07c448527e367ab24ed829020ba0a5f6268b691"
+    },
+    "mobile-ios-design": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "5570323b61733522a95d857151be5114391694884c50ede155bdad620e018f20",
+      "skillPath": "plugins/ui-design/skills/mobile-ios-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "swiftui-pro": {
+      "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "computedHash": "5ae476da16f2b0af60385b856cdcb121a4f4675ddc06c27e81259f12e987aeb1",
+      "skillPath": "swiftui-pro/SKILL.md",
+      "source": "twostraws/SwiftUI-Agent-Skill",
+      "sourceType": "github"
+    },
+    "ui-taste": {
+      "computedHash": "85da37a788dc4b5b63411e5681403d930b1077604a20497739fa05c8d21f01fc",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
+      "wellKnownDigest": "sha256:f26d607ceb3f3a6fa8c98f8dbcb2b1aeb0392de1953e826bb8893d9e49983bf9"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
