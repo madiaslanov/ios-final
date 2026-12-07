@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-dotenv
+azure-cognitiveservices-speech
+openai
+python-multipart
+pydub
+python-telegram-bot

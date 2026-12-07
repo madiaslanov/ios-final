@@ -227,20 +227,36 @@ struct MapCanvas: UIViewRepresentable {
                   if (!(width > 2 && aspect > 0)) return 0;
                   var height = Math.round(width * aspect);
                   if (!(height > 40 && height <= width + 2)) return 0;
+                  svg.setAttribute('width', String(width));
+                  svg.setAttribute('height', String(height));
                   svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
                   svg.style.display = 'block';
-                  svg.style.width = '100%';
+                  svg.style.width = width + 'px';
                   svg.style.height = height + 'px';
                   svg.style.margin = '0';
                   svg.style.padding = '0';
-                  svg.style.touchAction = 'none';
+                  svg.style.overflow = 'visible';
+                  svg.style.pointerEvents = 'auto';
+                  svg.style.touchAction = 'manipulation';
                   root.style.height = height + 'px';
+                  root.style.pointerEvents = 'auto';
                   var holder = svg.parentNode;
                   if (holder && holder.style) {
+                    holder.style.width = width + 'px';
                     holder.style.height = height + 'px';
                     holder.style.margin = '0';
                     holder.style.padding = '0';
-                    holder.style.overflow = 'hidden';
+                    holder.style.overflow = 'visible';
+                    holder.style.pointerEvents = 'auto';
+                    var siblings = holder.parentNode ? holder.parentNode.children : [];
+                    for (var s = 0; s < siblings.length; s++) {
+                      var sibling = siblings[s];
+                      if (sibling !== holder && String(sibling.id || '').indexOf('zoom') < 0) sibling.style.pointerEvents = 'none';
+                    }
+                    var extras = holder.children;
+                    for (var c = 0; c < extras.length; c++) {
+                      if (extras[c] !== svg) extras[c].style.pointerEvents = 'none';
+                    }
                   }
                   if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.mapHeight) {
                     window.webkit.messageHandlers.mapHeight.postMessage(height);
@@ -271,14 +287,34 @@ struct MapCanvas: UIViewRepresentable {
                   styleBatyrMap();
                   if (!window.__batyrMapPointer) {
                     window.__batyrMapPointer = true;
-                    document.addEventListener('click', function(event) {
-                      var node = event.target;
-                      while (node && node !== document) {
-                        var cls = (node.getAttribute && node.getAttribute('class')) || '';
-                        var match = cls.match(/sm_(?:state|label)_([A-Za-z0-9]+)/);
-                        if (match) { window.handleMapClick(match[1]); return; }
-                        node = node.parentNode;
+                    function regionAt(x, y) {
+                      var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)];
+                      for (var i = 0; i < stack.length; i++) {
+                        var node = stack[i];
+                        while (node && node !== document) {
+                          var cls = (node.getAttribute && node.getAttribute('class')) || '';
+                          var match = cls.match(/sm_(?:state|label)_([A-Za-z0-9]+)/);
+                          if (match) return match[1];
+                          node = node.parentNode;
+                        }
                       }
+                      return '';
+                    }
+                    var touchStart = null;
+                    document.addEventListener('touchstart', function(event) {
+                      var point = event.changedTouches && event.changedTouches[0];
+                      touchStart = point ? { x: point.clientX, y: point.clientY } : null;
+                    }, true);
+                    document.addEventListener('touchend', function(event) {
+                      var point = event.changedTouches && event.changedTouches[0];
+                      if (!point || !touchStart) return;
+                      if (Math.abs(point.clientX - touchStart.x) > 10 || Math.abs(point.clientY - touchStart.y) > 10) return;
+                      var id = regionAt(point.clientX, point.clientY);
+                      if (id) window.handleMapClick(id);
+                    }, true);
+                    document.addEventListener('click', function(event) {
+                      var id = regionAt(event.clientX, event.clientY);
+                      if (id) window.handleMapClick(id);
                     }, true);
                   }
                 }
