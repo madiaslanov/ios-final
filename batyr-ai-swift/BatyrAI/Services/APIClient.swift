@@ -3,7 +3,8 @@ import Foundation
 struct APIClient: Sendable {
     var initData: String
     var languageCode: String
-    var baseURL = URL(string: "http://127.0.0.1:8080")!
+
+    // MARK: - Requests
 
     func credits() async throws -> Int {
         let data = try await send(path: "/api/user/status")
@@ -72,6 +73,8 @@ struct APIClient: Sendable {
         return try await send(path: "/api/tts", method: "POST", body: body, contentType: "application/json", authenticated: false)
     }
 
+    // MARK: - Transport
+
     private func send(
         path: String,
         method: String = "GET",
@@ -81,7 +84,7 @@ struct APIClient: Sendable {
         extraHeaders: [String: String] = [:],
         authenticated: Bool = true
     ) async throws -> Data {
-        var request = URLRequest(url: url(path: path, query: query))
+        var request = URLRequest(url: try url(path: path, query: query))
         request.httpMethod = method
         request.timeoutInterval = 90
         request.setValue(languageCode, forHTTPHeaderField: "Accept-Language")
@@ -107,14 +110,28 @@ struct APIClient: Sendable {
         return data
     }
 
-    private func url(path: String, query: [URLQueryItem]) -> URL {
-        var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false)!
+    private func url(path: String, query: [URLQueryItem]) throws -> URL {
+        guard var components = URLComponents(url: try localBaseURL(), resolvingAgainstBaseURL: false) else {
+            throw APIError.invalidResponse
+        }
         components.path = path
         if !query.isEmpty {
             components.queryItems = query
         }
-        return components.url!
+        guard let url = components.url else { throw APIError.invalidResponse }
+        return url
     }
+
+    private func localBaseURL() throws -> URL {
+        var components = URLComponents()
+        components.scheme = "http"
+        components.host = "127.0.0.1"
+        components.port = 8080
+        guard let url = components.url else { throw APIError.invalidResponse }
+        return url
+    }
+
+    // MARK: - Telegram
 
     private func extraUserHeaders() -> [String: String] {
         guard let user = telegramUser() else { return [:] }
@@ -145,6 +162,8 @@ struct APIClient: Sendable {
     private func base64(_ value: String) -> String {
         Data(value.utf8).base64EncodedString()
     }
+
+    // MARK: - Body
 
     private func multipart(fields: [String: String], fileField: String, fileName: String, mime: String, fileData: Data) -> (body: Data, boundary: String) {
         let boundary = "Boundary-\(UUID().uuidString)"

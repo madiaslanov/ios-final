@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="launchVC">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the XIB format" minToolsVersion="7.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="launchScene">
+            <objects>
+                <viewController id="launchVC" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="launchView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="splash-logo" translatesAutoresizingMaskIntoConstraints="NO" id="launchLogo">
+                                <rect key="frame" x="56" y="230" width="280" height="280"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="launchLogo" secondAttribute="height" id="launchSquare"/>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="280" id="launchMax"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="BatyrAI" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="launchTitle">
+                                <rect key="frame" x="20" y="538" width="353" height="41"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="34"/>
+                                <color key="textColor" red="1" green="0.92549019607843142" blue="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="launchSafe"/>
+                        <color key="backgroundColor" red="0.17647058823529413" green="0.15686274509803921" blue="0.13725490196078433" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="launchLogo" firstAttribute="centerX" secondItem="launchView" secondAttribute="centerX" id="launchCX"/>
+                            <constraint firstItem="launchLogo" firstAttribute="centerY" secondItem="launchView" secondAttribute="centerY" constant="-60" id="launchCY"/>
+                            <constraint firstItem="launchLogo" firstAttribute="width" secondItem="launchView" secondAttribute="width" constant="-88" priority="750" id="launchWidth"/>
+                            <constraint firstItem="launchTitle" firstAttribute="top" secondItem="launchLogo" secondAttribute="bottom" constant="28" id="launchTitleTop"/>
+                            <constraint firstItem="launchTitle" firstAttribute="leading" secondItem="launchSafe" secondAttribute="leading" constant="20" id="launchTitleL"/>
+                            <constraint firstItem="launchTitle" firstAttribute="trailing" secondItem="launchSafe" secondAttribute="trailing" constant="-20" id="launchTitleR"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="launchFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="900"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="splash-logo" width="512" height="512"/>
+    </resources>
+</document>

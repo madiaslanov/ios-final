@@ -8,6 +8,7 @@ final class MapModel {
     var region: RegionInfo?
     var isLoading = false
     var errorMessage: String?
+    var lastClosedItem: RegionDetailItem?
 
     private var loadTask: Task<Void, Never>?
 
@@ -56,5 +57,11 @@ final class MapModel {
             if Task.isCancelled { return }
             errorMessage = error.localizedDescription
         }
+    }
+}
+
+extension MapModel: RegionDetailViewControllerDelegate {
+    func regionDetailViewController(_ controller: RegionDetailViewController, didClose item: RegionDetailItem) {
+        lastClosedItem = item
     }
 }

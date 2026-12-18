@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the XIB format" minToolsVersion="7.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="sceneNav">
+            <objects>
+                <navigationController navigationBarHidden="YES" id="NAV" sceneMemberID="viewController" customClass="RootNavigationController" customModule="BatyrAI" customModuleProvider="target">
+                    <navigationBar key="navigationBar" hidden="YES" contentMode="scaleToFill" id="navBarItem"/>
+                    <connections>
+                        <segue destination="ROOT" kind="relationship" relationship="rootViewController" id="rootSegue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="navFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-400" y="0"/>
+        </scene>
+        <scene sceneID="sceneRoot">
+            <objects>
+                <viewController id="ROOT" customClass="RootViewController" customModule="BatyrAI" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-mapBox">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                                <connections>
+                                    <segue destination="MAP" kind="embed" id="embedMap"/>
+                                </connections>
+                            </containerView>
+                            <containerView hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-homeBox">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                                <connections>
+                                    <segue destination="HOME" kind="embed" id="embedHome"/>
+                                </connections>
+                            </containerView>
+                            <containerView hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-photoBox">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                                <connections>
+                                    <segue destination="PHOTO" kind="embed" id="embedPhoto"/>
+                                </connections>
+                            </containerView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-bar">
+                                <rect key="frame" x="0.0" y="743" width="393" height="109"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fill" alignment="fill" translatesAutoresizingMaskIntoConstraints="NO" id="r-stack">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="109"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r-photo">
+                                                <rect key="frame" x="0.0" y="0.0" width="129" height="109"/>
+                                                <connections>
+                                                    <action selector="tabTapped:" destination="ROOT" eventType="touchUpInside" id="r-photoAct"/>
+                                                </connections>
+                                            </button>
+                                            <view contentMode="scaleToFill" horizontalHuggingPriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="r-divA">
+                                                <rect key="frame" x="129" y="0.0" width="2" height="109"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="2" id="r-divAW"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r-batyr">
+                                                <rect key="frame" x="131" y="0.0" width="130" height="109"/>
+                                                <connections>
+                                                    <action selector="tabTapped:" destination="ROOT" eventType="touchUpInside" id="r-batyrAct"/>
+                                                </connections>
+                                            </button>
+                                            <view contentMode="scaleToFill" horizontalHuggingPriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="r-divB">
+                                                <rect key="frame" x="261" y="0.0" width="2" height="109"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="2" id="r-divBW"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r-map">
+                                                <rect key="frame" x="263" y="0.0" width="130" height="109"/>
+                                                <connections>
+                                                    <action selector="tabTapped:" destination="ROOT" eventType="touchUpInside" id="r-mapAct"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="r-batyr" firstAttribute="width" secondItem="r-photo" secondAttribute="width" id="r-eqBatyr"/>
+                                            <constraint firstItem="r-map" firstAttribute="width" secondItem="r-photo" secondAttribute="width" id="r-eqMap"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.74901960784313726" green="0.65490196078431373" blue="0.36862745098039218" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="109" id="r-barH"/>
+                                    <constraint firstItem="r-stack" firstAttribute="leading" secondItem="r-bar" secondAttribute="leading" id="r-sl"/>
+                                    <constraint firstItem="r-stack" firstAttribute="trailing" secondItem="r-bar" secondAttribute="trailing" id="r-sr"/>
+                                    <constraint firstItem="r-stack" firstAttribute="top" secondItem="r-bar" secondAttribute="top" id="r-st"/>
+                                    <constraint firstItem="r-stack" firstAttribute="bottom" secondItem="r-bar" secondAttribute="bottom" id="r-sb"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-splash">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="splash-logo" translatesAutoresizingMaskIntoConstraints="NO" id="r-logo">
+                                        <rect key="frame" x="56" y="220" width="280" height="280"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="r-logo" secondAttribute="height" id="r-logoSq"/>
+                                            <constraint firstAttribute="width" relation="lessThanOrEqual" constant="280" id="r-logoMax"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="BatyrAI" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="r-splashTitle">
+                                        <rect key="frame" x="20" y="528" width="353" height="41"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="34"/>
+                                        <color key="textColor" red="1" green="0.9254901961" blue="0.6666666667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="r-splashStatus">
+                                        <rect key="frame" x="20" y="577" width="353" height="21"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    </label>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="r-spin">
+                                        <rect key="frame" x="186" y="620" width="20" height="20"/>
+                                        <color key="color" red="1" green="0.9254901961" blue="0.6666666667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.1764705882" green="0.1568627451" blue="0.1372549020" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstItem="r-logo" firstAttribute="centerX" secondItem="r-splash" secondAttribute="centerX" id="r-logoX"/>
+                                    <constraint firstItem="r-logo" firstAttribute="centerY" secondItem="r-splash" secondAttribute="centerY" constant="-70" id="r-logoY"/>
+                                    <constraint firstItem="r-logo" firstAttribute="width" secondItem="r-splash" secondAttribute="width" constant="-88" priority="750" id="r-logoW"/>
+                                    <constraint firstItem="r-splashTitle" firstAttribute="top" secondItem="r-logo" secondAttribute="bottom" constant="28" id="r-stt"/>
+                                    <constraint firstItem="r-splashTitle" firstAttribute="leading" secondItem="r-splash" secondAttribute="leading" constant="20" id="r-stl"/>
+                                    <constraint firstItem="r-splashTitle" firstAttribute="trailing" secondItem="r-splash" secondAttribute="trailing" constant="-20" id="r-str"/>
+                                    <constraint firstItem="r-splashStatus" firstAttribute="top" secondItem="r-splashTitle" secondAttribute="bottom" constant="8" id="r-sst"/>
+                                    <constraint firstItem="r-splashStatus" firstAttribute="leading" secondItem="r-splashTitle" secondAttribute="leading" id="r-ssl"/>
+                                    <constraint firstItem="r-splashStatus" firstAttribute="trailing" secondItem="r-splashTitle" secondAttribute="trailing" id="r-ssr"/>
+                                    <constraint firstItem="r-spin" firstAttribute="centerX" secondItem="r-splash" secondAttribute="centerX" id="r-spinX"/>
+                                    <constraint firstItem="r-spin" firstAttribute="top" secondItem="r-splashStatus" secondAttribute="bottom" constant="22" id="r-spinT"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="r-safe"/>
+                        <color key="backgroundColor" red="0.7490196078" green="0.6549019608" blue="0.3686274510" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="r-mapBox" firstAttribute="top" secondItem="rView" secondAttribute="top" id="r-mt"/>
+                            <constraint firstItem="r-mapBox" firstAttribute="leading" secondItem="rView" secondAttribute="leading" id="r-ml"/>
+                            <constraint firstItem="r-mapBox" firstAttribute="trailing" secondItem="rView" secondAttribute="trailing" id="r-mr"/>
+                            <constraint firstItem="r-mapBox" firstAttribute="bottom" secondItem="r-bar" secondAttribute="top" id="r-mb"/>
+                            <constraint firstItem="r-homeBox" firstAttribute="top" secondItem="r-mapBox" secondAttribute="top" id="r-ht"/>
+                            <constraint firstItem="r-homeBox" firstAttribute="leading" secondItem="r-mapBox" secondAttribute="leading" id="r-hl"/>
+                            <constraint firstItem="r-homeBox" firstAttribute="trailing" secondItem="r-mapBox" secondAttribute="trailing" id="r-hr"/>
+                            <constraint firstItem="r-homeBox" firstAttribute="bottom" secondItem="r-mapBox" secondAttribute="bottom" id="r-hb"/>
+                            <constraint firstItem="r-photoBox" firstAttribute="top" secondItem="r-mapBox" secondAttribute="top" id="r-pt"/>
+                            <constraint firstItem="r-photoBox" firstAttribute="leading" secondItem="r-mapBox" secondAttribute="leading" id="r-pl"/>
+                            <constraint firstItem="r-photoBox" firstAttribute="trailing" secondItem="r-mapBox" secondAttribute="trailing" id="r-pr"/>
+                            <constraint firstItem="r-photoBox" firstAttribute="bottom" secondItem="r-mapBox" secondAttribute="bottom" id="r-pb"/>
+                            <constraint firstItem="r-bar" firstAttribute="leading" secondItem="rView" secondAttribute="leading" id="r-bl"/>
+                            <constraint firstItem="r-bar" firstAttribute="trailing" secondItem="rView" secondAttribute="trailing" id="r-br"/>
+                            <constraint firstItem="r-bar" firstAttribute="bottom" secondItem="rView" secondAttribute="bottom" id="r-bb"/>
+                            <constraint firstItem="r-splash" firstAttribute="top" secondItem="rView" secondAttribute="top" id="r-spt"/>
+                            <constraint firstItem="r-splash" firstAttribute="leading" secondItem="rView" secondAttribute="leading" id="r-spl"/>
+                            <constraint firstItem="r-splash" firstAttribute="trailing" secondItem="rView" secondAttribute="trailing" id="r-spr"/>
+                            <constraint firstItem="r-splash" firstAttribute="bottom" secondItem="rView" secondAttribute="bottom" id="r-spb"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="barHeight" destination="r-barH" id="outBarH"/>
+                        <outlet property="batyrButton" destination="r-batyr" id="outBatyr"/>
+                        <outlet property="dividerA" destination="r-divA" id="outDivA"/>
+                        <outlet property="dividerB" destination="r-divB" id="outDivB"/>
+                        <outlet property="homeContainer" destination="r-homeBox" id="outHome"/>
+                        <outlet property="mapButton" destination="r-map" id="outMapBtn"/>
+                        <outlet property="mapContainer" destination="r-mapBox" id="outMap"/>
+                        <outlet property="navBar" destination="r-bar" id="outNav"/>
+                        <outlet property="photoButton" destination="r-photo" id="outPhotoBtn"/>
+                        <outlet property="photoContainer" destination="r-photoBox" id="outPhoto"/>
+                        <outlet property="splashStatusLabel" destination="r-splashStatus" id="outSplashStatus"/>
+                        <outlet property="splashView" destination="r-splash" id="outSplash"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rootFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="0"/>
+        </scene>
+        <scene sceneID="scenePhoto">
+            <objects>
+                <viewController id="PHOTO" customClass="PhotoViewController" customModule="BatyrAI" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="pView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="bg-photo" translatesAutoresizingMaskIntoConstraints="NO" id="p-bg">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="p-dim">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="p-center">
+                                <rect key="frame" x="20" y="80" width="353" height="500"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="p-titleStack">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" minimumScaleFactor="0.7" translatesAutoresizingMaskIntoConstraints="NO" id="p-title">
+                                                <rect key="frame" x="0.0" y="0.0" width="301" height="44"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-info">
+                                                <rect key="frame" x="309" y="0.0" width="44" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="44" id="p-infoW"/>
+                                                    <constraint firstAttribute="height" constant="44" id="p-infoH"/>
+                                                </constraints>
+                                                <state key="normal" title="i"/>
+                                                <connections>
+                                                    <action selector="toggleTooltip" destination="PHOTO" eventType="touchUpInside" id="p-infoAct"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="p-upload">
+                                        <rect key="frame" x="0.0" y="56" width="353" height="360"/>
+                                        <subviews>
+                                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="p-box">
+                                                <rect key="frame" x="66" y="0.0" width="220" height="220"/>
+                                                <subviews>
+                                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="250" verticalCompressionResistancePriority="250" image="upload-icon" translatesAutoresizingMaskIntoConstraints="NO" id="p-icon">
+                                                        <rect key="frame" x="0.0" y="0.0" width="220" height="220"/>
+                                                    </imageView>
+                                                    <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="p-preview">
+                                                        <rect key="frame" x="0.0" y="0.0" width="220" height="220"/>
+                                                    </imageView>
+                                                    <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-uploadBtn">
+                                                        <rect key="frame" x="0.0" y="0.0" width="220" height="220"/>
+                                                        <connections>
+                                                            <action selector="uploadTapped" destination="PHOTO" eventType="touchUpInside" id="p-uploadAct"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="200" id="p-boxW"/>
+                                                    <constraint firstAttribute="height" constant="200" id="p-boxH"/>
+                                                    <constraint firstAttribute="width" secondItem="p-box" secondAttribute="height" id="p-boxSq"/>
+                                                    <constraint firstItem="p-icon" firstAttribute="top" secondItem="p-box" secondAttribute="top" id="p-it"/>
+                                                    <constraint firstItem="p-icon" firstAttribute="leading" secondItem="p-box" secondAttribute="leading" id="p-il"/>
+                                                    <constraint firstItem="p-icon" firstAttribute="trailing" secondItem="p-box" secondAttribute="trailing" id="p-ir"/>
+                                                    <constraint firstItem="p-icon" firstAttribute="bottom" secondItem="p-box" secondAttribute="bottom" id="p-ib"/>
+                                                    <constraint firstItem="p-preview" firstAttribute="top" secondItem="p-box" secondAttribute="top" id="p-pt"/>
+                                                    <constraint firstItem="p-preview" firstAttribute="leading" secondItem="p-box" secondAttribute="leading" id="p-pl"/>
+                                                    <constraint firstItem="p-preview" firstAttribute="trailing" secondItem="p-box" secondAttribute="trailing" id="p-pr"/>
+                                                    <constraint firstItem="p-preview" firstAttribute="bottom" secondItem="p-box" secondAttribute="bottom" id="p-pb"/>
+                                                    <constraint firstItem="p-uploadBtn" firstAttribute="top" secondItem="p-box" secondAttribute="top" id="p-ut"/>
+                                                    <constraint firstItem="p-uploadBtn" firstAttribute="leading" secondItem="p-box" secondAttribute="leading" id="p-ul"/>
+                                                    <constraint firstItem="p-uploadBtn" firstAttribute="trailing" secondItem="p-box" secondAttribute="trailing" id="p-ur"/>
+                                                    <constraint firstItem="p-uploadBtn" firstAttribute="bottom" secondItem="p-box" secondAttribute="bottom" id="p-ub"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-type">
+                                                <rect key="frame" x="166" y="232" width="20" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-gender">
+                                                <rect key="frame" x="51" y="264" width="250" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="250" id="p-genderW"/>
+                                                    <constraint firstAttribute="height" constant="44" id="p-genderH"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="toggleGender" destination="PHOTO" eventType="touchUpInside" id="p-genderAct"/>
+                                                </connections>
+                                            </button>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="p-actions">
+                                                <rect key="frame" x="0.0" y="320" width="353" height="44"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="p-clear">
+                                                        <rect key="frame" x="0.0" y="0.0" width="168" height="44"/>
+                                                        <connections>
+                                                            <action selector="clearTapped" destination="PHOTO" eventType="touchUpInside" id="p-clearAct"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="p-generate">
+                                                        <rect key="frame" x="184" y="0.0" width="169" height="44"/>
+                                                        <connections>
+                                                            <action selector="generateTapped" destination="PHOTO" eventType="touchUpInside" id="p-genAct"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="p-actionsH"/>
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="p-result">
+                                        <rect key="frame" x="0.0" y="428" width="353" height="200"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="p-resultMessage">
+                                                <rect key="frame" x="166" y="0.0" width="20" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="p-spin">
+                                                <rect key="frame" x="166" y="32" width="20" height="20"/>
+                                                <color key="color" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </activityIndicatorView>
+                                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="p-resultBox">
+                                                <rect key="frame" x="66" y="64" width="220" height="220"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="p-resultImage">
+                                                        <rect key="frame" x="0.0" y="0.0" width="220" height="220"/>
+                                                    </imageView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="p-resultImage" firstAttribute="top" secondItem="p-resultBox" secondAttribute="top" id="p-rit"/>
+                                                    <constraint firstItem="p-resultImage" firstAttribute="leading" secondItem="p-resultBox" secondAttribute="leading" id="p-ril"/>
+                                                    <constraint firstItem="p-resultImage" firstAttribute="trailing" secondItem="p-resultBox" secondAttribute="trailing" id="p-rir"/>
+                                                    <constraint firstItem="p-resultImage" firstAttribute="bottom" secondItem="p-resultBox" secondAttribute="bottom" id="p-rib"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="p-saved">
+                                                <rect key="frame" x="166" y="296" width="20" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="p-resultActions">
+                                                <rect key="frame" x="0.0" y="328" width="353" height="44"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="p-download">
+                                                        <rect key="frame" x="0.0" y="0.0" width="170" height="44"/>
+                                                        <connections>
+                                                            <action selector="downloadTapped" destination="PHOTO" eventType="touchUpInside" id="p-downAct"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="p-another">
+                                                        <rect key="frame" x="182" y="0.0" width="171" height="44"/>
+                                                        <connections>
+                                                            <action selector="clearTapped" destination="PHOTO" eventType="touchUpInside" id="p-anotherAct"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="p-resultActionsH"/>
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="p-genderMenu">
+                                <rect key="frame" x="71" y="400" width="250" height="88"/>
+                                <subviews>
+                                    <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-male">
+                                        <rect key="frame" x="0.0" y="0.0" width="250" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="p-maleH"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="genderTapped:" destination="PHOTO" eventType="touchUpInside" id="p-maleAct"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p-female">
+                                        <rect key="frame" x="0.0" y="44" width="250" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="p-femaleH"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="genderTapped:" destination="PHOTO" eventType="touchUpInside" id="p-femaleAct"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="250" id="p-menuW"/>
+                                </constraints>
+                            </stackView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="p-tooltip">
+                                <rect key="frame" x="133" y="140" width="240" height="20"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="240" id="p-tipW"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="backgroundColor" red="0.2" green="0.2" blue="0.2" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="p-safe"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="p-bg" firstAttribute="top" secondItem="pView" secondAttribute="top" id="p-bgt"/>
+                            <constraint firstItem="p-bg" firstAttribute="leading" secondItem="pView" secondAttribute="leading" id="p-bgl"/>
+                            <constraint firstItem="p-bg" firstAttribute="trailing" secondItem="pView" secondAttribute="trailing" id="p-bgr"/>
+                            <constraint firstItem="p-bg" firstAttribute="bottom" secondItem="pView" secondAttribute="bottom" id="p-bgb"/>
+                            <constraint firstItem="p-dim" firstAttribute="top" secondItem="pView" secondAttribute="top" id="p-dt"/>
+                            <constraint firstItem="p-dim" firstAttribute="leading" secondItem="pView" secondAttribute="leading" id="p-dl"/>
+                            <constraint firstItem="p-dim" firstAttribute="trailing" secondItem="pView" secondAttribute="trailing" id="p-dr"/>
+                            <constraint firstItem="p-dim" firstAttribute="bottom" secondItem="pView" secondAttribute="bottom" id="p-db"/>
+                            <constraint firstItem="p-center" firstAttribute="leading" secondItem="pView" secondAttribute="leading" constant="20" id="p-cl"/>
+                            <constraint firstItem="p-center" firstAttribute="trailing" secondItem="pView" secondAttribute="trailing" constant="-20" id="p-cr"/>
+                            <constraint firstItem="p-center" firstAttribute="centerY" secondItem="pView" secondAttribute="centerY" priority="750" id="p-cy"/>
+                            <constraint firstItem="p-center" firstAttribute="top" relation="greaterThanOrEqual" secondItem="p-safe" secondAttribute="top" constant="24" id="p-ct"/>
+                            <constraint firstItem="p-center" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="pView" secondAttribute="bottom" constant="-12" id="p-cb"/>
+                            <constraint firstItem="p-titleStack" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-titleW"/>
+                            <constraint firstItem="p-actions" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-actW"/>
+                            <constraint firstItem="p-resultActions" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-ractW"/>
+                            <constraint firstItem="p-box" firstAttribute="height" secondItem="pView" secondAttribute="height" multiplier="0.34" priority="900" id="p-boxPref"/>
+                            <constraint firstItem="p-resultBox" firstAttribute="height" secondItem="p-box" secondAttribute="height" id="p-rbh"/>
+                            <constraint firstItem="p-resultBox" firstAttribute="width" secondItem="p-box" secondAttribute="width" id="p-rbw"/>
+                            <constraint firstItem="p-genderMenu" firstAttribute="top" secondItem="p-gender" secondAttribute="bottom" constant="4" id="p-gmt"/>
+                            <constraint firstItem="p-genderMenu" firstAttribute="centerX" secondItem="p-gender" secondAttribute="centerX" id="p-gmx"/>
+                            <constraint firstItem="p-tooltip" firstAttribute="top" secondItem="p-info" secondAttribute="bottom" constant="4" id="p-tipt"/>
+                            <constraint firstItem="p-tooltip" firstAttribute="trailing" secondItem="p-info" secondAttribute="trailing" id="p-tipr"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="anotherButton" destination="p-another" id="outAnother"/>
+                        <outlet property="clearButton" destination="p-clear" id="outClear"/>
+                        <outlet property="downloadButton" destination="p-download" id="outDownload"/>
+                        <outlet property="femaleButton" destination="p-female" id="outFemale"/>
+                        <outlet property="genderButton" destination="p-gender" id="outGender"/>
+                        <outlet property="genderMenu" destination="p-genderMenu" id="outGenderMenu"/>
+                        <outlet property="generateButton" destination="p-generate" id="outGenerate"/>
+                        <outlet property="maleButton" destination="p-male" id="outMale"/>
+                        <outlet property="previewView" destination="p-preview" id="outPreview"/>
+                        <outlet property="resultImageView" destination="p-resultImage" id="outResultImage"/>
+                        <outlet property="resultMessageLabel" destination="p-resultMessage" id="outResultMessage"/>
+                        <outlet property="resultSpinner" destination="p-spin" id="outSpin"/>
+                        <outlet property="resultStack" destination="p-result" id="outResult"/>
+                        <outlet property="savedLabel" destination="p-saved" id="outSaved"/>
+                        <outlet property="titleLabel" destination="p-title" id="outTitle"/>
+                        <outlet property="tooltipLabel" destination="p-tooltip" id="outTip"/>
+                        <outlet property="typeLabel" destination="p-type" id="outType"/>
+                        <outlet property="uploadButton" destination="p-uploadBtn" id="outUpload"/>
+                        <outlet property="uploadStack" destination="p-upload" id="outUploadStack"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="photoFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1100" y="-700"/>
+        </scene>
+        <scene sceneID="sceneHome">
+            <objects>
+                <viewController id="HOME" customClass="HomeViewController" customModule="BatyrAI" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" clipsSubviews="YES" contentMode="scaleToFill" id="hView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="kz-background" translatesAutoresizingMaskIntoConstraints="NO" id="h-bg">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="kz-batyr" translatesAutoresizingMaskIntoConstraints="NO" id="h-character">
+                                <rect key="frame" x="8" y="80" width="377" height="640"/>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-theme">
+                                <rect key="frame" x="16" y="67" width="168" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="168" id="h-themeW"/>
+                                    <constraint firstAttribute="height" constant="44" id="h-themeH"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="toggleTheme" destination="HOME" eventType="touchUpInside" id="h-themeAct"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-lang">
+                                <rect key="frame" x="305" y="67" width="72" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="72" id="h-langW"/>
+                                    <constraint firstAttribute="height" constant="44" id="h-langH"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="toggleLanguage" destination="HOME" eventType="touchUpInside" id="h-langAct"/>
+                                </connections>
+                            </button>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="h-themeMenu">
+                                <rect key="frame" x="16" y="115" width="168" height="132"/>
+                                <subviews>
+                                    <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-tkz">
+                                        <rect key="frame" x="0.0" y="0.0" width="168" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-tkzh"/></constraints>
+                                        <connections><action selector="themeTapped:" destination="HOME" eventType="touchUpInside" id="h-tkzAct"/></connections>
+                                    </button>
+                                    <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-tru">
+                                        <rect key="frame" x="0.0" y="44" width="168" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-truh"/></constraints>
+                                        <connections><action selector="themeTapped:" destination="HOME" eventType="touchUpInside" id="h-truAct"/></connections>
+                                    </button>
+                                    <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-ten">
+                                        <rect key="frame" x="0.0" y="88" width="168" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-tenh"/></constraints>
+                                        <connections><action selector="themeTapped:" destination="HOME" eventType="touchUpInside" id="h-tenAct"/></connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="168" id="h-themeMenuW"/>
+                                </constraints>
+                            </stackView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="h-langMenu">
+                                <rect key="frame" x="257" y="115" width="120" height="132"/>
+                                <subviews>
+                                    <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-lkz">
+                                        <rect key="frame" x="0.0" y="0.0" width="120" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-lkzh"/></constraints>
+                                        <connections><action selector="languageTapped:" destination="HOME" eventType="touchUpInside" id="h-lkzAct"/></connections>
+                                    </button>
+                                    <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-lru">
+                                        <rect key="frame" x="0.0" y="44" width="120" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-lruh"/></constraints>
+                                        <connections><action selector="languageTapped:" destination="HOME" eventType="touchUpInside" id="h-lruAct"/></connections>
+                                    </button>
+                                    <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h-len">
+                                        <rect key="frame" x="0.0" y="88" width="120" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="h-lenh"/></constraints>
+                                        <connections><action selector="languageTapped:" destination="HOME" eventType="touchUpInside" id="h-lenAct"/></connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="120" id="h-langMenuW"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="h-safe"/>
+                        <color key="backgroundColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="h-bg" firstAttribute="top" secondItem="hView" secondAttribute="top" id="h-bgt"/>
+                            <constraint firstItem="h-bg" firstAttribute="leading" secondItem="hView" secondAttribute="leading" id="h-bgl"/>
+                            <constraint firstItem="h-bg" firstAttribute="trailing" secondItem="hView" secondAttribute="trailing" id="h-bgr"/>
+                            <constraint firstItem="h-bg" firstAttribute="bottom" secondItem="hView" secondAttribute="bottom" id="h-bgb"/>
+                            <constraint firstItem="h-theme" firstAttribute="leading" secondItem="h-safe" secondAttribute="leading" constant="16" id="h-thl"/>
+                            <constraint firstItem="h-theme" firstAttribute="top" secondItem="h-safe" secondAttribute="top" constant="8" id="h-tht"/>
+                            <constraint firstItem="h-lang" firstAttribute="trailing" secondItem="h-safe" secondAttribute="trailing" constant="-16" id="h-lnr"/>
+                            <constraint firstItem="h-lang" firstAttribute="top" secondItem="h-theme" secondAttribute="top" id="h-lnt"/>
+                            <constraint firstItem="h-character" firstAttribute="top" secondItem="h-theme" secondAttribute="bottom" constant="8" id="h-cht"/>
+                            <constraint firstItem="h-character" firstAttribute="leading" secondItem="hView" secondAttribute="leading" constant="8" id="h-chl"/>
+                            <constraint firstItem="h-character" firstAttribute="trailing" secondItem="hView" secondAttribute="trailing" constant="-8" id="h-chr"/>
+                            <constraint firstItem="h-character" firstAttribute="bottom" secondItem="hView" secondAttribute="bottom" constant="-12" id="h-chb"/>
+                            <constraint firstItem="h-themeMenu" firstAttribute="top" secondItem="h-theme" secondAttribute="bottom" constant="4" id="h-tmt"/>
+                            <constraint firstItem="h-themeMenu" firstAttribute="leading" secondItem="h-theme" secondAttribute="leading" id="h-tml"/>
+                            <constraint firstItem="h-langMenu" firstAttribute="top" secondItem="h-lang" secondAttribute="bottom" constant="4" id="h-lmt"/>
+                            <constraint firstItem="h-langMenu" firstAttribute="trailing" secondItem="h-lang" secondAttribute="trailing" id="h-lmr"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="backgroundView" destination="h-bg" id="outHbg"/>
+                        <outlet property="characterView" destination="h-character" id="outHch"/>
+                        <outlet property="languageButton" destination="h-lang" id="outHlang"/>
+                        <outlet property="languageENButton" destination="h-len" id="outLen"/>
+                        <outlet property="languageKZButton" destination="h-lkz" id="outLkz"/>
+                        <outlet property="languageMenu" destination="h-langMenu" id="outLmenu"/>
+                        <outlet property="languageRUButton" destination="h-lru" id="outLru"/>
+                        <outlet property="themeButton" destination="h-theme" id="outHtheme"/>
+                        <outlet property="themeENButton" destination="h-ten" id="outTen"/>
+                        <outlet property="themeKZButton" destination="h-tkz" id="outTkz"/>
+                        <outlet property="themeMenu" destination="h-themeMenu" id="outTmenu"/>
+                        <outlet property="themeRUButton" destination="h-tru" id="outTru"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="homeFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1100" y="0"/>
+        </scene>
+        <scene sceneID="sceneMap">
+            <objects>
+                <viewController id="MAP" customClass="MapViewController" customModule="BatyrAI" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-header">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="140"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="map-sky" translatesAutoresizingMaskIntoConstraints="NO" id="m-sky">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="140"/>
+                                    </imageView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-skyDim">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="140"/>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.45" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </view>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="m-title">
+                                        <rect key="frame" x="20" y="71" width="353" height="29"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="m-sub">
+                                        <rect key="frame" x="20" y="105" width="353" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="m-sky" firstAttribute="top" secondItem="m-header" secondAttribute="top" id="m-skt"/>
+                                    <constraint firstItem="m-sky" firstAttribute="leading" secondItem="m-header" secondAttribute="leading" id="m-skl"/>
+                                    <constraint firstItem="m-sky" firstAttribute="trailing" secondItem="m-header" secondAttribute="trailing" id="m-skr"/>
+                                    <constraint firstItem="m-sky" firstAttribute="bottom" secondItem="m-header" secondAttribute="bottom" id="m-skb"/>
+                                    <constraint firstItem="m-skyDim" firstAttribute="top" secondItem="m-header" secondAttribute="top" id="m-dmt"/>
+                                    <constraint firstItem="m-skyDim" firstAttribute="leading" secondItem="m-header" secondAttribute="leading" id="m-dml"/>
+                                    <constraint firstItem="m-skyDim" firstAttribute="trailing" secondItem="m-header" secondAttribute="trailing" id="m-dmr"/>
+                                    <constraint firstItem="m-skyDim" firstAttribute="bottom" secondItem="m-header" secondAttribute="bottom" id="m-dmb"/>
+                                    <constraint firstItem="m-title" firstAttribute="leading" secondItem="m-header" secondAttribute="leading" constant="20" id="m-tl"/>
+                                    <constraint firstItem="m-title" firstAttribute="trailing" secondItem="m-header" secondAttribute="trailing" constant="-20" id="m-tr"/>
+                                    <constraint firstItem="m-sub" firstAttribute="top" secondItem="m-title" secondAttribute="bottom" constant="5" id="m-st"/>
+                                    <constraint firstItem="m-sub" firstAttribute="leading" secondItem="m-title" secondAttribute="leading" id="m-sl"/>
+                                    <constraint firstItem="m-sub" firstAttribute="trailing" secondItem="m-title" secondAttribute="trailing" id="m-sr"/>
+                                    <constraint firstItem="m-sub" firstAttribute="bottom" secondItem="m-header" secondAttribute="bottom" constant="-8" id="m-sb"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-web" customClass="MapWebView" customModule="BatyrAI" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="140" width="393" height="280"/>
+                                <color key="backgroundColor" red="0.9568627451" green="0.9450980392" blue="0.9137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="280" id="m-height"/>
+                                </constraints>
+                            </view>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-panel">
+                                <rect key="frame" x="0.0" y="430" width="393" height="313"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="map-back" translatesAutoresizingMaskIntoConstraints="NO" id="m-back">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="313"/>
+                                    </imageView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-overlay">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="313"/>
+                                    </view>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="110" sectionHeaderHeight="0" estimatedSectionHeaderHeight="0" translatesAutoresizingMaskIntoConstraints="NO" dataMode="prototypes" id="m-table">
+                                        <rect key="frame" x="16" y="0.0" width="361" height="313"/>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <prototypes>
+
+                        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="Text" rowHeight="60" id="m-text" customClass="MapTextCell" customModule="BatyrAI" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="210" width="360" height="60"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="m-text" id="m-textCV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="60"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text=" " lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="m-msg">
+                                        <rect key="frame" x="0.0" y="8" width="360" height="47"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-rule">
+                                        <rect key="frame" x="0.0" y="59" width="360" height="1"/>
+                                        <color key="backgroundColor" red="0.784" green="0.737" blue="0.659" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="m-rh"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="m-msg" firstAttribute="leading" secondItem="m-textCV" secondAttribute="leading" id="m-ml"/>
+                                    <constraint firstItem="m-msg" firstAttribute="trailing" secondItem="m-textCV" secondAttribute="trailing" id="m-mr"/>
+                                    <constraint firstItem="m-msg" firstAttribute="top" secondItem="m-textCV" secondAttribute="top" constant="8" id="m-mt"/>
+                                    <constraint firstItem="m-rule" firstAttribute="top" secondItem="m-msg" secondAttribute="bottom" constant="4" id="m-rt"/>
+                                    <constraint firstItem="m-rule" firstAttribute="leading" secondItem="m-textCV" secondAttribute="leading" id="m-rl"/>
+                                    <constraint firstItem="m-rule" firstAttribute="trailing" secondItem="m-textCV" secondAttribute="trailing" id="m-rr"/>
+                                    <constraint firstItem="m-rule" firstAttribute="bottom" secondItem="m-textCV" secondAttribute="bottom" id="m-rb"/>
+                                </constraints>
+                            </tableViewCellContentView>
+                            <connections>
+                                <outlet property="messageLabel" destination="m-msg" id="m-om"/>
+                                <outlet property="ruleView" destination="m-rule" id="m-or"/>
+                            </connections>
+                        </tableViewCell>
+
+                        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="Batyr" rowHeight="120" id="m-batyr" customClass="BatyrCell" customModule="BatyrAI" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="360" height="120"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="m-batyr" id="m-batyrCV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="120"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-card">
+                                        <rect key="frame" x="0.0" y="8" width="360" height="104"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="m-hstack">
+                                                <rect key="frame" x="15" y="15" width="330" height="80"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-portrait">
+                                                        <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="80" id="m-pw"/>
+                                                            <constraint firstAttribute="height" constant="80" id="m-ph"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="m-vstack">
+                                                        <rect key="frame" x="95" y="0.0" width="235" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Name" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mc-title">
+                                                                <rect key="frame" x="0.0" y="0.0" width="235" height="18"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Text" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m-body">
+                                                                <rect key="frame" x="0.0" y="24" width="235" height="16"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstItem="m-hstack" firstAttribute="leading" secondItem="m-card" secondAttribute="leading" constant="15" id="mc-hl"/>
+                                            <constraint firstItem="m-hstack" firstAttribute="top" secondItem="m-card" secondAttribute="top" constant="15" id="mc-ht"/>
+                                            <constraint firstItem="m-hstack" firstAttribute="trailing" secondItem="m-card" secondAttribute="trailing" constant="-15" id="mc-hr"/>
+                                            <constraint firstItem="m-hstack" firstAttribute="bottom" secondItem="m-card" secondAttribute="bottom" constant="-15" id="m-hb"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstItem="m-card" firstAttribute="leading" secondItem="m-batyrCV" secondAttribute="leading" id="m-cl"/>
+                                    <constraint firstItem="m-card" firstAttribute="trailing" secondItem="m-batyrCV" secondAttribute="trailing" id="m-cr"/>
+                                    <constraint firstItem="m-card" firstAttribute="top" secondItem="m-batyrCV" secondAttribute="top" constant="8" id="m-ct"/>
+                                    <constraint firstItem="m-card" firstAttribute="bottom" secondItem="m-batyrCV" secondAttribute="bottom" constant="-8" id="m-cb"/>
+                                </constraints>
+                            </tableViewCellContentView>
+                            <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                            <connections>
+                                <outlet property="bodyLabel" destination="m-body" id="m-ob"/>
+                                <outlet property="cardView" destination="m-card" id="m-oc"/>
+                                <outlet property="portraitView" destination="m-portrait" id="m-op"/>
+                                <outlet property="titleLabel" destination="mc-title" id="m-ot"/>
+                            </connections>
+                        </tableViewCell>
+
+                        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="Event" rowHeight="90" id="m-event" customClass="EventCell" customModule="BatyrAI" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="120" width="360" height="90"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="m-event" id="m-eventCV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="90"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m-ecard">
+                                        <rect key="frame" x="0.0" y="8" width="360" height="74"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="m-estack">
+                                                <rect key="frame" x="15" y="15" width="330" height="44"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Event" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="m-etitle">
+                                                        <rect key="frame" x="0.0" y="0.0" width="330" height="18"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Text" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="m-ebody">
+                                                        <rect key="frame" x="0.0" y="24" width="330" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="m-estack" firstAttribute="leading" secondItem="m-ecard" secondAttribute="leading" constant="15" id="m-el"/>
+                                            <constraint firstItem="m-estack" firstAttribute="top" secondItem="m-ecard" secondAttribute="top" constant="15" id="m-et"/>
+                                            <constraint firstItem="m-estack" firstAttribute="trailing" secondItem="m-ecard" secondAttribute="trailing" constant="-15" id="m-er"/>
+                                            <constraint firstItem="m-estack" firstAttribute="bottom" secondItem="m-ecard" secondAttribute="bottom" constant="-15" id="m-eb"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="m-ecard" firstAttribute="leading" secondItem="m-eventCV" secondAttribute="leading" id="m-ecl"/>
+                                    <constraint firstItem="m-ecard" firstAttribute="trailing" secondItem="m-eventCV" secondAttribute="trailing" id="m-ecr"/>
+                                    <constraint firstItem="m-ecard" firstAttribute="top" secondItem="m-eventCV" secondAttribute="top" constant="8" id="m-ect"/>
+                                    <constraint firstItem="m-ecard" firstAttribute="bottom" secondItem="m-eventCV" secondAttribute="bottom" constant="-8" id="m-ecb"/>
+                                </constraints>
+                            </tableViewCellContentView>
+                            <connections>
+                                <outlet property="bodyLabel" destination="m-ebody" id="m-eob"/>
+                                <outlet property="cardView" destination="m-ecard" id="m-eoc"/>
+                                <outlet property="titleLabel" destination="m-etitle" id="m-eot"/>
+                            </connections>
+                        </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="m-back" firstAttribute="top" secondItem="m-panel" secondAttribute="top" id="m-bkt"/>
+                                    <constraint firstItem="m-back" firstAttribute="leading" secondItem="m-panel" secondAttribute="leading" id="m-bkl"/>
+                                    <constraint firstItem="m-back" firstAttribute="trailing" secondItem="m-panel" secondAttribute="trailing" id="m-bkr"/>
+                                    <constraint firstItem="m-back" firstAttribute="bottom" secondItem="m-panel" secondAttribute="bottom" id="m-bkb"/>
+                                    <constraint firstItem="m-overlay" firstAttribute="top" secondItem="m-panel" secondAttribute="top" id="m-ovt"/>
+                                    <constraint firstItem="m-overlay" firstAttribute="leading" secondItem="m-panel" secondAttribute="leading" id="m-ovl"/>
+                                    <constraint firstItem="m-overlay" firstAttribute="trailing" secondItem="m-panel" secondAttribute="trailing" id="m-ovr"/>
+                                    <constraint firstItem="m-overlay" firstAttribute="bottom" secondItem="m-panel" secondAttribute="bottom" id="m-ovb"/>
+                                    <constraint firstItem="m-table" firstAttribute="top" secondItem="m-panel" secondAttribute="top" id="m-tbt"/>
+                                    <constraint firstItem="m-table" firstAttribute="leading" secondItem="m-panel" secondAttribute="leading" constant="16" id="m-tbl"/>
+                                    <constraint firstItem="m-table" firstAttribute="trailing" secondItem="m-panel" secondAttribute="trailing" constant="-16" id="m-tbr"/>
+                                    <constraint firstItem="m-table" firstAttribute="bottom" secondItem="m-panel" secondAttribute="bottom" id="m-tbb"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="m-safe"/>
+                        <color key="backgroundColor" red="0.9568627451" green="0.9450980392" blue="0.9137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="m-title" firstAttribute="top" secondItem="m-safe" secondAttribute="top" constant="12" id="m-tt"/>
+                            <constraint firstItem="m-header" firstAttribute="top" secondItem="mView" secondAttribute="top" id="m-ht"/>
+                            <constraint firstItem="m-header" firstAttribute="leading" secondItem="mView" secondAttribute="leading" id="m-hl"/>
+                            <constraint firstItem="m-header" firstAttribute="trailing" secondItem="mView" secondAttribute="trailing" id="m-hr"/>
+                            <constraint firstItem="m-web" firstAttribute="top" secondItem="m-header" secondAttribute="bottom" id="m-wt"/>
+                            <constraint firstItem="m-web" firstAttribute="leading" secondItem="mView" secondAttribute="leading" id="m-wl"/>
+                            <constraint firstItem="m-web" firstAttribute="trailing" secondItem="mView" secondAttribute="trailing" id="m-wr"/>
+                            <constraint firstItem="m-panel" firstAttribute="top" secondItem="m-web" secondAttribute="bottom" constant="10" id="m-pt"/>
+                            <constraint firstItem="m-panel" firstAttribute="leading" secondItem="mView" secondAttribute="leading" id="m-pl"/>
+                            <constraint firstItem="m-panel" firstAttribute="trailing" secondItem="mView" secondAttribute="trailing" id="m-pr"/>
+                            <constraint firstItem="m-panel" firstAttribute="bottom" secondItem="mView" secondAttribute="bottom" id="m-pb"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="mapHeight" destination="m-height" id="outMapH"/>
+                        <outlet property="mapView" destination="m-web" id="outMapView"/>
+                        <outlet property="panelOverlay" destination="m-overlay" id="outOverlay"/>
+                        <outlet property="subtitleLabel" destination="m-sub" id="outSub"/>
+                        <outlet property="tableView" destination="m-table" id="outTable"/>
+                        <outlet property="titleLabel" destination="m-title" id="outMapTitle"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mapFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1100" y="800"/>
+        </scene>
+        <scene sceneID="sceneDetail">
+            <objects>
+                <viewController storyboardIdentifier="Detail" id="DETAIL" customClass="RegionDetailViewController" customModule="BatyrAI" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="dView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="map-back" translatesAutoresizingMaskIntoConstraints="NO" id="d-back">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d-overlay">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="120" translatesAutoresizingMaskIntoConstraints="NO" dataMode="prototypes" id="d-table">
+                                <rect key="frame" x="16" y="0.0" width="361" height="852"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <prototypes>
+
+                        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="Batyr" rowHeight="120" id="d-batyr" customClass="BatyrCell" customModule="BatyrAI" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="360" height="120"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="d-batyr" id="d-batyrCV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="120"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d-card">
+                                        <rect key="frame" x="0.0" y="8" width="360" height="104"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="d-hstack">
+                                                <rect key="frame" x="15" y="15" width="330" height="80"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="d-portrait">
+                                                        <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="80" id="d-pw"/>
+                                                            <constraint firstAttribute="height" constant="80" id="d-ph"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="d-vstack">
+                                                        <rect key="frame" x="95" y="0.0" width="235" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Name" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d-title">
+                                                                <rect key="frame" x="0.0" y="0.0" width="235" height="18"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Text" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d-body">
+                                                                <rect key="frame" x="0.0" y="24" width="235" height="16"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstItem="d-hstack" firstAttribute="leading" secondItem="d-card" secondAttribute="leading" constant="15" id="d-hl"/>
+                                            <constraint firstItem="d-hstack" firstAttribute="top" secondItem="d-card" secondAttribute="top" constant="15" id="d-ht"/>
+                                            <constraint firstItem="d-hstack" firstAttribute="trailing" secondItem="d-card" secondAttribute="trailing" constant="-15" id="d-hr"/>
+                                            <constraint firstItem="d-hstack" firstAttribute="bottom" secondItem="d-card" secondAttribute="bottom" constant="-15" id="d-hb"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstItem="d-card" firstAttribute="leading" secondItem="d-batyrCV" secondAttribute="leading" id="d-cl"/>
+                                    <constraint firstItem="d-card" firstAttribute="trailing" secondItem="d-batyrCV" secondAttribute="trailing" id="d-cr"/>
+                                    <constraint firstItem="d-card" firstAttribute="top" secondItem="d-batyrCV" secondAttribute="top" constant="8" id="d-ct"/>
+                                    <constraint firstItem="d-card" firstAttribute="bottom" secondItem="d-batyrCV" secondAttribute="bottom" constant="-8" id="d-cb"/>
+                                </constraints>
+                            </tableViewCellContentView>
+                            <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                            <connections>
+                                <outlet property="bodyLabel" destination="d-body" id="dc-ob"/>
+                                <outlet property="cardView" destination="d-card" id="d-oc"/>
+                                <outlet property="portraitView" destination="d-portrait" id="d-op"/>
+                                <outlet property="titleLabel" destination="d-title" id="dc-ot"/>
+                            </connections>
+                        </tableViewCell>
+
+                        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="Event" rowHeight="90" id="d-event" customClass="EventCell" customModule="BatyrAI" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="120" width="360" height="90"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="d-event" id="d-eventCV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="90"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d-ecard">
+                                        <rect key="frame" x="0.0" y="8" width="360" height="74"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="d-estack">
+                                                <rect key="frame" x="15" y="15" width="330" height="44"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Event" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="d-etitle">
+                                                        <rect key="frame" x="0.0" y="0.0" width="330" height="18"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Text" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="d-ebody">
+                                                        <rect key="frame" x="0.0" y="24" width="330" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="d-estack" firstAttribute="leading" secondItem="d-ecard" secondAttribute="leading" constant="15" id="d-el"/>
+                                            <constraint firstItem="d-estack" firstAttribute="top" secondItem="d-ecard" secondAttribute="top" constant="15" id="d-et"/>
+                                            <constraint firstItem="d-estack" firstAttribute="trailing" secondItem="d-ecard" secondAttribute="trailing" constant="-15" id="d-er"/>
+                                            <constraint firstItem="d-estack" firstAttribute="bottom" secondItem="d-ecard" secondAttribute="bottom" constant="-15" id="d-eb"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="d-ecard" firstAttribute="leading" secondItem="d-eventCV" secondAttribute="leading" id="d-ecl"/>
+                                    <constraint firstItem="d-ecard" firstAttribute="trailing" secondItem="d-eventCV" secondAttribute="trailing" id="d-ecr"/>
+                                    <constraint firstItem="d-ecard" firstAttribute="top" secondItem="d-eventCV" secondAttribute="top" constant="8" id="d-ect"/>
+                                    <constraint firstItem="d-ecard" firstAttribute="bottom" secondItem="d-eventCV" secondAttribute="bottom" constant="-8" id="d-ecb"/>
+                                </constraints>
+                            </tableViewCellContentView>
+                            <connections>
+                                <outlet property="bodyLabel" destination="d-ebody" id="d-eob"/>
+                                <outlet property="cardView" destination="d-ecard" id="d-eoc"/>
+                                <outlet property="titleLabel" destination="d-etitle" id="d-eot"/>
+                            </connections>
+                        </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="d-backBtn">
+                                <rect key="frame" x="8" y="60" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="d-bw"/>
+                                    <constraint firstAttribute="height" constant="44" id="d-bh"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="closeTapped" destination="DETAIL" eventType="touchUpInside" id="d-closeAct"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="d-safe"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="d-back" firstAttribute="top" secondItem="dView" secondAttribute="top" id="d-bt"/>
+                            <constraint firstItem="d-back" firstAttribute="leading" secondItem="dView" secondAttribute="leading" id="d-bl"/>
+                            <constraint firstItem="d-back" firstAttribute="trailing" secondItem="dView" secondAttribute="trailing" id="d-br"/>
+                            <constraint firstItem="d-back" firstAttribute="bottom" secondItem="dView" secondAttribute="bottom" id="d-bb"/>
+                            <constraint firstItem="d-overlay" firstAttribute="top" secondItem="dView" secondAttribute="top" id="d-ot"/>
+                            <constraint firstItem="d-overlay" firstAttribute="leading" secondItem="dView" secondAttribute="leading" id="d-ol"/>
+                            <constraint firstItem="d-overlay" firstAttribute="trailing" secondItem="dView" secondAttribute="trailing" id="d-or"/>
+                            <constraint firstItem="d-overlay" firstAttribute="bottom" secondItem="dView" secondAttribute="bottom" id="d-ob"/>
+                            <constraint firstItem="d-table" firstAttribute="top" secondItem="dView" secondAttribute="top" id="d-tt"/>
+                            <constraint firstItem="d-table" firstAttribute="leading" secondItem="dView" secondAttribute="leading" constant="16" id="d-tl"/>
+                            <constraint firstItem="d-table" firstAttribute="trailing" secondItem="dView" secondAttribute="trailing" constant="-16" id="d-tr"/>
+                            <constraint firstItem="d-table" firstAttribute="bottom" secondItem="dView" secondAttribute="bottom" id="d-tb"/>
+                            <constraint firstItem="d-backBtn" firstAttribute="leading" secondItem="d-safe" secondAttribute="leading" constant="8" id="d-bbl"/>
+                            <constraint firstItem="d-backBtn" firstAttribute="top" secondItem="d-safe" secondAttribute="top" constant="8" id="d-bbt"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="backButton" destination="d-backBtn" id="outBack"/>
+                        <outlet property="panelOverlay" destination="d-overlay" id="outDoverlay"/>
+                        <outlet property="tableView" destination="d-table" id="outDtable"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detailFirst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1900" y="800"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="bg-photo" width="800" height="1400"/>
+        <image name="kz-background" width="800" height="1400"/>
+        <image name="kz-batyr" width="1024" height="1536"/>
+        <image name="map-back" width="800" height="600"/>
+        <image name="map-sky" width="800" height="300"/>
+        <image name="splash-logo" width="512" height="512"/>
+        <image name="upload-icon" width="400" height="400"/>
+    </resources>
+</document>
