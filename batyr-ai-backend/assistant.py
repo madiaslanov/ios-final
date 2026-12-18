@@ -10,7 +10,7 @@ import hmac
 import hashlib
 from urllib.parse import unquote
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Depends, Security
+from fastapi import FastAPI, Header, HTTPException, UploadFile, File, Form, Depends, Security
 from fastapi.security import APIKeyHeader
 from fastapi.middleware.cors import CORSMiddleware
 import azure.cognitiveservices.speech as speechsdk
@@ -29,6 +29,12 @@ SPEECH_KEY = os.getenv("SPEECH_KEY")
 SPEECH_REGION = os.getenv("SPEECH_REGION")
 SPEECH_VOICE_NAME = "kk-KZ-DauletNeural"
 SPEECH_RECOGNITION_LANGUAGE = "kk-KZ"
+RECOGNITION_BY_LANGUAGE = {"ru": "ru-RU", "en": "en-US", "kz": "kk-KZ", "kk": "kk-KZ"}
+ANSWER_BY_LANGUAGE = {
+    "ru": "Отвечай по-русски, одно или два предложения.",
+    "en": "Answer in English, in one or two sentences.",
+    "kz": "Қазақша жауап бер, бір немесе екі сөйлем.",
+}
 AZURE_OPENAI_KEY = os.getenv("AZURE_OPENAI_KEY")
 AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
 OPENAI_API_VERSION = os.getenv("OPENAI_API_VERSION")
@@ -101,7 +107,7 @@ async def get_validated_telegram_data(init_data: str = Security(telegram_init_da
 
 
 # --- 6. Вспомогательные функции ---
-def recognize_speech_from_bytes(audio_bytes: bytes, original_filename: str) -> str:
+def recognize_speech_from_bytes(audio_bytes: bytes, original_filename: str, language: str = "kz") -> str:
     logging.info(f"Начало распознавания речи. Получено байтов: {len(audio_bytes)}")
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     temp_audio_dir = "temp_audio"
@@ -115,7 +121,8 @@ def recognize_speech_from_bytes(audio_bytes: bytes, original_filename: str) -> s
         logging.error(f"🔥 Ошибка конвертации аудио: {e}", exc_info=True)
         raise ValueError("Не удалось обработать аудиофайл.")
     try:
-        speech_config = speechsdk.SpeechConfig(subscription=SPEECH_KEY, region=SPEECH_REGION, speech_recognition_language=SPEECH_RECOGNITION_LANGUAGE)
+        recognition = RECOGNITION_BY_LANGUAGE.get(language, SPEECH_RECOGNITION_LANGUAGE)
+        speech_config = speechsdk.SpeechConfig(subscription=SPEECH_KEY, region=SPEECH_REGION, speech_recognition_language=recognition)
         audio_config = speechsdk.audio.AudioConfig(filename=wav_filepath)
         recognizer = speechsdk.SpeechRecognizer(speech_config=speech_config, audio_config=audio_config)
         result = recognizer.recognize_once_async().get()
@@ -137,8 +144,9 @@ def recognize_speech_from_bytes(audio_bytes: bytes, original_filename: str) -> s
         raise RuntimeError(f"Ошибка сервиса распознавания: {cancellation_details.reason}")
     raise RuntimeError("Неизвестная ошибка при распознавании речи.")
 
-def get_answer_from_llm(question: str, history: List[Dict[str, str]]) -> str:
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + history + [{"role": "user", "content": question}]
+def get_answer_from_llm(question: str, history: List[Dict[str, str]], language: str = "kz") -> str:
+    instruction = ANSWER_BY_LANGUAGE.get(language, ANSWER_BY_LANGUAGE["kz"])
+    messages = [{"role": "system", "content": f"{SYSTEM_PROMPT} {instruction}"}] + history + [{"role": "user", "content": question}]
     try:
         response = AZURE_OPENAI_CLIENT.chat.completions.create(model=AZURE_OPENAI_DEPLOYMENT_NAME, messages=messages, temperature=0.7, max_tokens=80)
         if not response.choices or not response.choices[0].message.content:
@@ -177,7 +185,7 @@ def synthesize_speech_from_text(text: str) -> bytes:
 
 # --- 7. Финальный эндпоинт - теперь без проверок и лимитов ---
 @app.post("/api/ask-assistant", response_model=AssistantResponse, dependencies=[Depends(get_validated_telegram_data)])
-async def ask_assistant(audio_file: UploadFile = File(...), history_json: str = Form("[]")):
+async def ask_assistant(audio_file: UploadFile = File(...), history_json: str = Form("[]"), accept_language: str = Header(default="kz")):
     """
     Этот эндпоинт теперь полностью бесплатный и безлимитный.
     Проверяется только аутентификация пользователя через Telegram.
@@ -196,9 +204,10 @@ async def ask_assistant(audio_file: UploadFile = File(...), history_json: str = 
                 audioBase64=base64.b64encode(buffer.getvalue()).decode("utf-8"),
             )
 
+        language = accept_language.split(",")[0].split("-")[0].strip().lower()
         audio_bytes = await audio_file.read()
-        recognized_text = recognize_speech_from_bytes(audio_bytes, audio_file.filename)
-        answer_text = get_answer_from_llm(recognized_text, history)
+        recognized_text = recognize_speech_from_bytes(audio_bytes, audio_file.filename, language)
+        answer_text = get_answer_from_llm(recognized_text, history, language)
         logging.info("Ассистент ответил текстом, озвучка отключена.")
         return AssistantResponse(userText=recognized_text, assistantText=answer_text, audioBase64=silent_audio_base64())
 

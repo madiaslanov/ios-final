@@ -67,6 +67,13 @@ services:
     container_name: batyr-map-local
     environment:
       ENVIRONMENT: development
+      FISH_API_KEY: ${FISH_API_KEY:-}
+      FISH_TTS_MODEL: ${FISH_TTS_MODEL:-s3-pro-free}
+      FISH_VOICE_RU: ${FISH_VOICE_RU:-}
+      FISH_VOICE_EN: ${FISH_VOICE_EN:-}
+      FISH_VOICE_KZ: ${FISH_VOICE_KZ:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
     networks:
       - batyr-local
 

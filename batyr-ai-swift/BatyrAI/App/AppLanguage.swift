@@ -11,6 +11,14 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         rawValue.uppercased()
     }
 
+    var speechCode: String {
+        switch self {
+        case .ru: "ru-RU"
+        case .en: "en-US"
+        case .kz: "kk-KZ"
+        }
+    }
+
     static func detected() -> AppLanguage {
         let code = Locale.current.language.languageCode?.identifier ?? "ru"
         if code == "kk" || code == "kz" { return .kz }

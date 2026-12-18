@@ -2,26 +2,37 @@ import UIKit
 
 enum ControlChrome {
     static func gold(_ button: UIButton) {
-        button.configuration = nil
-        button.backgroundColor = BatyrPalette.buttonGold
-        button.setTitleColor(.white, for: .normal)
-        button.setTitleColor(.white, for: .disabled)
-        button.titleLabel?.font = .systemFont(ofSize: 16)
-        button.titleLabel?.numberOfLines = 2
-        button.titleLabel?.textAlignment = .center
-        button.layer.cornerRadius = 12
-        button.clipsToBounds = true
+        var config = button.configuration ?? .plain()
+        config.baseForegroundColor = .white
+        config.background.backgroundColor = BatyrPalette.buttonGold
+        config.background.cornerRadius = 12
+        config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12)
+        config.titleAlignment = .center
+        config.titleLineBreakMode = .byWordWrapping
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = .systemFont(ofSize: 16)
+            return outgoing
+        }
+        button.configuration = config
     }
 
-    static func capsule(_ button: UIButton) {
-        button.configuration = nil
-        button.backgroundColor = BatyrPalette.menuBlack
-        button.setTitleColor(.white, for: .normal)
-        button.titleLabel?.font = .boldSystemFont(ofSize: 14)
-        button.layer.cornerRadius = 22
-        button.layer.borderWidth = 1
-        button.layer.borderColor = BatyrPalette.menuStroke.cgColor
-        button.clipsToBounds = true
+    static func capsule(_ button: UIButton, insets: NSDirectionalEdgeInsets) {
+        var config = button.configuration ?? .plain()
+        config.baseForegroundColor = .white
+        config.background.backgroundColor = BatyrPalette.menuBlack
+        config.background.cornerRadius = 22
+        config.background.strokeColor = BatyrPalette.menuStroke
+        config.background.strokeWidth = 1
+        config.contentInsets = insets
+        config.imagePlacement = .leading
+        config.imagePadding = 8
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = .boldSystemFont(ofSize: 14)
+            return outgoing
+        }
+        button.configuration = config
     }
 
     static func menuPanel(_ view: UIView) {
@@ -32,7 +43,7 @@ enum ControlChrome {
         view.clipsToBounds = true
     }
 
-    static func field(_ button: UIButton, title: String, enabled: Bool) {
+    static func field(_ button: UIButton, title: String, enabled: Bool, open: Bool) {
         var config = UIButton.Configuration.plain()
         config.title = title
         config.baseForegroundColor = .white
@@ -40,7 +51,11 @@ enum ControlChrome {
         config.background.cornerRadius = 8
         config.background.strokeColor = BatyrPalette.fieldStroke
         config.background.strokeWidth = 1
-        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 28)
+        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+        config.image = UIImage(systemName: open ? "chevron.up" : "chevron.down")
+        config.imagePlacement = .trailing
+        config.imagePadding = 8
+        config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 12, weight: .bold)
         config.titleLineBreakMode = .byTruncatingTail
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming

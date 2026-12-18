@@ -33,6 +33,27 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 SPEECH_VOICE_NAME_KZ = "kk-KZ-DauletNeural"
 SPEECH_VOICE_NAME_RU = "ru-RU-SvetlanaNeural"
 SPEECH_VOICE_NAME_EN = "en-US-JennyNeural"
+FISH_API_KEY = os.getenv("FISH_API_KEY", "")
+FISH_TTS_MODEL = os.getenv("FISH_TTS_MODEL", "s3-pro-free")
+FISH_VOICES = {
+    "ru": os.getenv("FISH_VOICE_RU", ""),
+    "en": os.getenv("FISH_VOICE_EN") or "bf322df2096a46f18c579d0baa36f41d",
+    "kz": os.getenv("FISH_VOICE_KZ", ""),
+}
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
+DEEPSEEK_PROMPTS = {
+    "ru": "Ты богатырь и эксперт по истории. Отвечай по-русски только на текущий вопрос, одно или два предложения. Не продолжай прошлую тему и не упоминай Армана, если вопрос не о нём.",
+    "en": "You are a knight and a history expert. Answer only the current question in English, in one or two sentences. Do not continue a previous topic or mention Arman unless the question is about him.",
+    "kz": "Сен батырсың, тарих бойынша сарапшысың. Тек қазіргі сұраққа қазақша жауап бер, бір немесе екі сөйлем. Алдыңғы тақырыпты жалғастырма және Арман туралы сұралмаса, оны айтпа.",
+}
+FISH_TONE = {
+    "ru": ("bogatyr", "[confident, deep and steady, like a bogatyr]"),
+    "en": ("knight", "[calm, formal, and measured, like a knight]"),
+    "kz": ("batyr", "[proud and warm, like a batyr]"),
+}
+ARMAN_ANSWER = "Арман Мырзаконуров это жесткий преподаватель по ios, мастер спорта по джуй джитсу знающий свое дело и по совместительству хороший человек"
+_fish_client = None
 
 ASSISTANT_RECOGNITION_LANGUAGE = "kk-KZ"
 ASSISTANT_SYSTEM_PROMPT = "Сен – тарих пәнінің сарапшысы, Батыр атты AI-көмекшісің. Қысқа, құрметпен және мәні бойынша жауап бер. Отвечай 1-2 предложениями. Сенің міндетің – білім беру."
@@ -217,18 +238,135 @@ def get_region_info(region_id):
     else:
         abort(400, description=f"Неподдерживаемая тема карты: '{theme}'.")
 
+def fish_audio():
+    global _fish_client
+    if _fish_client is None:
+        from fishaudio import FishAudio
+        _fish_client = FishAudio(api_key=FISH_API_KEY)
+    return _fish_client
+
+
+def arman_question(text):
+    folded = text.lower().replace("ё", "е")
+    folded = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in folded)
+    words = folded.split()
+    phrase = " ".join(words)
+    names = {"арман", "армана", "арману", "арманом", "армане", "arman"}
+    titles = {"агай", "ағай", "агаи", "агаю", "agay"}
+    if any(word in names for word in words) and any(word in titles for word in words):
+        return True
+    return any(item in phrase for item in ("кто такой арман", "who is arman", "арман мырзакон"))
+
+
+def conversation_history(question, turns):
+    cleaned = []
+    skip_assistant = False
+    for turn in turns[-8:]:
+        if not isinstance(turn, dict):
+            continue
+        role = turn.get("role")
+        content = str(turn.get("content") or "").strip()
+        if role not in ("user", "assistant") or not content:
+            continue
+        if role == "user" and arman_question(content):
+            skip_assistant = True
+            continue
+        if role == "assistant" and skip_assistant:
+            skip_assistant = False
+            continue
+        skip_assistant = False
+        cleaned.append({"role": role, "content": content[:1000]})
+    return cleaned
+
+
+def fish_script(text, lang):
+    if "Арман Мырзаконулов" in text or "Арман Мырзаконуров" in text:
+        return "arman", (
+            "[confident and respectful] Арман Мырзаконуров это <emphasis>жесткий</emphasis> "
+            "преподаватель по ios, <emphasis>мастер спорта</emphasis> по джуй джитсу, "
+            "знающий свое дело и по совместительству <soft>хороший человек</soft>."
+        )
+    name, cue = FISH_TONE.get(lang, FISH_TONE["ru"])
+    if text.lstrip().startswith("["):
+        return name, text
+    return name, f"{cue} {text}"
+
+
+def synthesize_fish(text, lang):
+    language = {"ru": "ru", "en": "en"}.get(lang)
+    voice = FISH_VOICES.get("en" if lang == "en" else "ru" if lang == "ru" else "kz", "")
+    tone, script = fish_script(text, lang)
+    kwargs = {"text": script, "model": FISH_TTS_MODEL}
+    if language:
+        kwargs["language"] = language
+    if voice:
+        kwargs["reference_id"] = voice
+    audio = fish_audio().tts.convert(**kwargs)
+    if not isinstance(audio, (bytes, bytearray)) or len(audio) < 100:
+        raise RuntimeError("Fish Audio returned empty audio")
+    logging.info(f"🔊 [Fish] {lang} {tone} {FISH_TTS_MODEL}: {len(audio)} байт")
+    response = Response(bytes(audio), mimetype="audio/mp3")
+    response.headers["X-TTS-Provider"] = f"fish-audio {tone}"
+    return response
+
+
+@app.route('/api/answer', methods=['POST'])
+def answer_with_deepseek():
+    if not DEEPSEEK_API_KEY:
+        return jsonify({"error": "DeepSeek is not configured. Set DEEPSEEK_API_KEY."}), 500
+    data = request.get_json(silent=True) or {}
+    question = str(data.get("text") or "").strip()
+    if not question:
+        return jsonify({"error": "No text provided."}), 400
+    if arman_question(question):
+        logging.info("✅ [Answer] hardcoded Arman")
+        return jsonify({"assistantText": ARMAN_ANSWER})
+    lang = request.headers.get('Accept-Language', 'ru').split(',')[0].lower()
+    if lang in ("kk", "kz"):
+        lang = "kz"
+    elif lang not in DEEPSEEK_PROMPTS:
+        lang = "ru"
+    messages = [{"role": "system", "content": DEEPSEEK_PROMPTS[lang]}]
+    messages.extend(conversation_history(question, data.get("history") or []))
+    messages.append({"role": "user", "content": question[:1000]})
+    try:
+        import httpx
+        reply = httpx.post(
+            "https://api.deepseek.com/chat/completions",
+            headers={"Authorization": f"Bearer {DEEPSEEK_API_KEY}"},
+            json={"model": DEEPSEEK_MODEL, "messages": messages, "temperature": 0.7, "max_tokens": 180},
+            timeout=60,
+        )
+    except Exception as error:
+        logging.error(f"❌ [DeepSeek] {error}", exc_info=True)
+        return jsonify({"error": f"DeepSeek: {error}"}), 500
+    if reply.status_code >= 300:
+        logging.error(f"❌ [DeepSeek] HTTP {reply.status_code}: {reply.text[:180]}")
+        return jsonify({"error": reply.text[:300]}), reply.status_code
+    content = reply.json()["choices"][0]["message"]["content"].strip()
+    logging.info(f"✅ [DeepSeek] {lang}: {content[:80]}")
+    return jsonify({"assistantText": content})
+
+
 # --- 7. Эндпоинт для озвучки (Text-to-Speech) ---
 @app.route('/api/tts', methods=['POST'])
-def text_to_speech_azure():
-    if not all([SPEECH_KEY, SPEECH_REGION]):
-        return jsonify({"error": "Azure TTS service is not configured."}), 500
-    
-    data = request.get_json()
+def text_to_speech():
+    data = request.get_json(silent=True) or {}
     text_to_speak = data.get('text')
     lang_for_tts = request.headers.get('Accept-Language', 'kz').split(',')[0].lower()
 
     if not text_to_speak:
         return jsonify({"error": "No text provided."}), 400
+
+    if FISH_API_KEY:
+        try:
+            return synthesize_fish(text_to_speak, lang_for_tts)
+        except Exception as e:
+            logging.error(f"❌ [Fish] {e}", exc_info=True)
+            return jsonify({"error": f"Fish Audio: {e}"}), 500
+
+    if not all([SPEECH_KEY, SPEECH_REGION]):
+        return jsonify({"error": "Fish Audio is not configured. Set FISH_API_KEY."}), 500
 
     if lang_for_tts == 'ru':
         voice_name = SPEECH_VOICE_NAME_RU
@@ -246,10 +384,11 @@ def text_to_speech_azure():
         result = synthesizer.speak_text_async(text_to_speak).get()
 
         if result.reason == speechsdk.ResultReason.SynthesizingAudioCompleted:
-            return Response(result.audio_data, mimetype='audio/mp3')
-        else:
-            logging.error(f"❌ [TTS] Ошибка синтеза: {result.cancellation_details}")
-            return jsonify({"error": "Speech synthesis failed."}), 500
+            response = Response(result.audio_data, mimetype='audio/mp3')
+            response.headers["X-TTS-Provider"] = "azure"
+            return response
+        logging.error(f"❌ [TTS] Ошибка синтеза: {result.cancellation_details}")
+        return jsonify({"error": "Speech synthesis failed."}), 500
     except Exception as e:
         logging.error(f"❌ [TTS] Внутренняя ошибка: {e}", exc_info=True)
         return jsonify({"error": "Internal server error during TTS."}), 500

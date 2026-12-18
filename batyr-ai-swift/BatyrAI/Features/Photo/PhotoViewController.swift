@@ -13,6 +13,8 @@ final class PhotoViewController: UIViewController, PHPickerViewControllerDelegat
     @IBOutlet private var uploadStack: UIStackView!
     @IBOutlet private var previewView: UIImageView!
     @IBOutlet private var uploadButton: UIButton!
+    @IBOutlet private var uploadSide: NSLayoutConstraint!
+    @IBOutlet private var resultSide: NSLayoutConstraint!
     @IBOutlet private var typeLabel: UILabel!
     @IBOutlet private var genderButton: UIButton!
     @IBOutlet private var genderMenu: UIStackView!
@@ -47,6 +49,11 @@ final class PhotoViewController: UIViewController, PHPickerViewControllerDelegat
         previewView.clipsToBounds = true
         resultImageView.layer.cornerRadius = 12
         resultImageView.clipsToBounds = true
+        resultImageView.contentMode = .scaleAspectFit
+        resultImageView.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        resultImageView.setContentHuggingPriority(.defaultLow, for: .vertical)
+        resultImageView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        resultImageView.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
         resultSpinner.color = .white
         genderMenu.backgroundColor = BatyrPalette.fieldMenu
         genderMenu.layer.cornerRadius = 8
@@ -62,12 +69,29 @@ final class PhotoViewController: UIViewController, PHPickerViewControllerDelegat
         }
         uploadButton.setImage(nil, for: .normal)
         [maleButton, femaleButton].forEach {
-            $0.setTitleColor(.white, for: .normal)
-            $0.titleLabel?.font = .systemFont(ofSize: 16)
+            var config = UIButton.Configuration.plain()
+            config.baseForegroundColor = .white
+            config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+            config.titleAlignment = .center
+            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+                var outgoing = incoming
+                outgoing.font = .systemFont(ofSize: 16)
+                return outgoing
+            }
+            $0.configuration = config
         }
         relay.watch { [weak self] in self?.render() }
         guard let context else { return }
         context.photo.resumeIfNeeded(language: context.settings.language, initData: context.settings.telegramInitData)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let fitted = min(view.bounds.width - 48, view.bounds.height * 0.34)
+        let side = min(280, max(140, fitted)).rounded()
+        guard abs(uploadSide.constant - side) > 0.5 else { return }
+        uploadSide.constant = side
+        resultSide.constant = side
     }
 
     @IBAction private func toggleTooltip() {
@@ -170,7 +194,7 @@ final class PhotoViewController: UIViewController, PHPickerViewControllerDelegat
         maleButton.setTitle(Strings.t(BatyrGender.male.titleKey, language: language), for: .normal)
         femaleButton.setTitle(Strings.t(BatyrGender.female.titleKey, language: language), for: .normal)
         let genderEnabled = model.preview == nil && !model.loading
-        ControlChrome.field(genderButton, title: Strings.t(model.gender.titleKey, language: language), enabled: genderEnabled)
+        ControlChrome.field(genderButton, title: Strings.t(model.gender.titleKey, language: language), enabled: genderEnabled, open: genderOpen)
         if !genderEnabled {
             genderOpen = false
             genderMenu.isHidden = true
@@ -194,10 +218,12 @@ final class PhotoViewController: UIViewController, PHPickerViewControllerDelegat
         } else {
             resultSpinner.stopAnimating()
             resultMessageLabel.text = ready ? Strings.t("photoReadyMessage", language: language) : ""
-            resultImageView.superview?.isHidden = !ready
+            resultImageView.isHidden = false
+            resultImageView.superview?.isHidden = false
             if let image = model.resultImage {
                 resultImageView.image = image
             } else if let url = model.resultURL {
+                model.loadResultIfNeeded()
                 resultImageView.kf.setImage(with: url)
             }
         }

@@ -69,8 +69,43 @@ struct APIClient: Sendable {
     }
 
     func speech(text: String) async throws -> Data {
+        let exchange = try await speechExchange(text: text)
+        guard (200..<300).contains(exchange.status) else {
+            throw APIError.server(Self.message(from: exchange.data) ?? HTTPURLResponse.localizedString(forStatusCode: exchange.status))
+        }
+        return exchange.data
+    }
+
+    func askExchange(audio: Data, history: [ChatTurn]) async throws -> APIExchange {
+        let historyData = try JSONEncoder().encode(history)
+        let historyJSON = String(data: historyData, encoding: .utf8) ?? "[]"
+        let form = multipart(
+            fields: ["history_json": historyJSON],
+            fileField: "audio_file",
+            fileName: "recording.wav",
+            mime: "audio/wav",
+            fileData: audio
+        )
+        return try await sendRaw(
+            path: "/api/ask-assistant",
+            method: "POST",
+            body: form.body,
+            contentType: "multipart/form-data; boundary=\(form.boundary)"
+        )
+    }
+
+    func answerExchange(text: String, history: [ChatTurn]) async throws -> APIExchange {
+        struct Body: Encodable {
+            let text: String
+            let history: [ChatTurn]
+        }
+        let body = try JSONEncoder().encode(Body(text: text, history: history))
+        return try await sendRaw(path: "/api/answer", method: "POST", body: body, contentType: "application/json", authenticated: false)
+    }
+
+    func speechExchange(text: String) async throws -> APIExchange {
         let body = try JSONEncoder().encode(SpeechRequest(text: text))
-        return try await send(path: "/api/tts", method: "POST", body: body, contentType: "application/json", authenticated: false)
+        return try await sendRaw(path: "/api/tts", method: "POST", body: body, contentType: "application/json", authenticated: false)
     }
 
     // MARK: - Transport
@@ -84,6 +119,30 @@ struct APIClient: Sendable {
         extraHeaders: [String: String] = [:],
         authenticated: Bool = true
     ) async throws -> Data {
+        let exchange = try await sendRaw(
+            path: path,
+            method: method,
+            body: body,
+            contentType: contentType,
+            query: query,
+            extraHeaders: extraHeaders,
+            authenticated: authenticated
+        )
+        guard (200..<300).contains(exchange.status) else {
+            throw APIError.server(Self.message(from: exchange.data) ?? HTTPURLResponse.localizedString(forStatusCode: exchange.status))
+        }
+        return exchange.data
+    }
+
+    private func sendRaw(
+        path: String,
+        method: String = "GET",
+        body: Data? = nil,
+        contentType: String? = nil,
+        query: [URLQueryItem] = [],
+        extraHeaders: [String: String] = [:],
+        authenticated: Bool = true
+    ) async throws -> APIExchange {
         var request = URLRequest(url: try url(path: path, query: query))
         request.httpMethod = method
         request.timeoutInterval = 90
@@ -104,10 +163,8 @@ struct APIClient: Sendable {
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw APIError.invalidResponse }
-        guard (200..<300).contains(http.statusCode) else {
-            throw APIError.server(Self.message(from: data) ?? HTTPURLResponse.localizedString(forStatusCode: http.statusCode))
-        }
-        return data
+        let provider = http.value(forHTTPHeaderField: "X-TTS-Provider") ?? ""
+        return APIExchange(status: http.statusCode, data: data, provider: provider)
     }
 
     private func url(path: String, query: [URLQueryItem]) throws -> URL {

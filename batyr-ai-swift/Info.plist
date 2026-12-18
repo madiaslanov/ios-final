@@ -23,6 +23,8 @@
 	<true/>
 	<key>UIStatusBarHidden</key>
 	<true/>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Batyr AI transcribes your question so the batyr can answer it.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Готовый портрет сохраняется в Фото.</string>
 	<key>NSAppTransportSecurity</key>

@@ -27,13 +27,13 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-mapBox">
+                            <containerView hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-mapBox">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
                                 <connections>
                                     <segue destination="MAP" kind="embed" id="embedMap"/>
                                 </connections>
                             </containerView>
-                            <containerView hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-homeBox">
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r-homeBox">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
                                 <connections>
                                     <segue destination="HOME" kind="embed" id="embedHome"/>
@@ -237,8 +237,7 @@
                                                     </button>
                                                 </subviews>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" constant="200" id="p-boxW"/>
-                                                    <constraint firstAttribute="height" constant="200" id="p-boxH"/>
+                                                    <constraint firstAttribute="height" priority="999" constant="200" id="p-boxH"/>
                                                     <constraint firstAttribute="width" secondItem="p-box" secondAttribute="height" id="p-boxSq"/>
                                                     <constraint firstItem="p-icon" firstAttribute="top" secondItem="p-box" secondAttribute="top" id="p-it"/>
                                                     <constraint firstItem="p-icon" firstAttribute="leading" secondItem="p-box" secondAttribute="leading" id="p-il"/>
@@ -309,6 +308,8 @@
                                                     </imageView>
                                                 </subviews>
                                                 <constraints>
+                                                    <constraint firstAttribute="height" priority="999" constant="200" id="p-resultH"/>
+                                                    <constraint firstAttribute="width" secondItem="p-resultBox" secondAttribute="height" id="p-resultSq"/>
                                                     <constraint firstItem="p-resultImage" firstAttribute="top" secondItem="p-resultBox" secondAttribute="top" id="p-rit"/>
                                                     <constraint firstItem="p-resultImage" firstAttribute="leading" secondItem="p-resultBox" secondAttribute="leading" id="p-ril"/>
                                                     <constraint firstItem="p-resultImage" firstAttribute="trailing" secondItem="p-resultBox" secondAttribute="trailing" id="p-rir"/>
@@ -397,9 +398,6 @@
                             <constraint firstItem="p-titleStack" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-titleW"/>
                             <constraint firstItem="p-actions" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-actW"/>
                             <constraint firstItem="p-resultActions" firstAttribute="width" secondItem="p-center" secondAttribute="width" id="p-ractW"/>
-                            <constraint firstItem="p-box" firstAttribute="height" secondItem="pView" secondAttribute="height" multiplier="0.34" priority="900" id="p-boxPref"/>
-                            <constraint firstItem="p-resultBox" firstAttribute="height" secondItem="p-box" secondAttribute="height" id="p-rbh"/>
-                            <constraint firstItem="p-resultBox" firstAttribute="width" secondItem="p-box" secondAttribute="width" id="p-rbw"/>
                             <constraint firstItem="p-genderMenu" firstAttribute="top" secondItem="p-gender" secondAttribute="bottom" constant="4" id="p-gmt"/>
                             <constraint firstItem="p-genderMenu" firstAttribute="centerX" secondItem="p-gender" secondAttribute="centerX" id="p-gmx"/>
                             <constraint firstItem="p-tooltip" firstAttribute="top" secondItem="p-info" secondAttribute="bottom" constant="4" id="p-tipt"/>
@@ -424,7 +422,9 @@
                         <outlet property="titleLabel" destination="p-title" id="outTitle"/>
                         <outlet property="tooltipLabel" destination="p-tooltip" id="outTip"/>
                         <outlet property="typeLabel" destination="p-type" id="outType"/>
+                        <outlet property="resultSide" destination="p-resultH" id="outResultSide"/>
                         <outlet property="uploadButton" destination="p-uploadBtn" id="outUpload"/>
+                        <outlet property="uploadSide" destination="p-boxH" id="outUploadSide"/>
                         <outlet property="uploadStack" destination="p-upload" id="outUploadStack"/>
                     </connections>
                 </viewController>

@@ -23,6 +23,14 @@ enum CharacterTheme: String, CaseIterable, Identifiable {
         }
     }
 
+    var voice: AppLanguage {
+        switch self {
+        case .kz: .kz
+        case .ru: .ru
+        case .en: .en
+        }
+    }
+
     var batyrImage: String { "\(rawValue)-batyr" }
     var backgroundImage: String { "\(rawValue)-background" }
     var mapDataFile: String { "\(rawValue)-mapdata" }

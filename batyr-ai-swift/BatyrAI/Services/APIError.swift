@@ -1,5 +1,11 @@
 import Foundation
 
+struct APIExchange: Sendable {
+    let status: Int
+    let data: Data
+    var provider: String = ""
+}
+
 enum APIError: LocalizedError {
     case server(String)
     case invalidResponse

@@ -17,6 +17,10 @@ final class SpeechPlayer: NSObject, AVAudioPlayerDelegate {
         player.play()
     }
 
+    var isPlaying: Bool {
+        player?.isPlaying == true
+    }
+
     func stop() {
         player?.stop()
         player = nil

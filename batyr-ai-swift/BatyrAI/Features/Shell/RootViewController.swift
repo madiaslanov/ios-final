@@ -42,7 +42,7 @@ final class RootViewController: UIViewController {
         splashStatusLabel.textColor = BatyrPalette.cream.withAlphaComponent(0.86)
         let language = (navigationController as? RootNavigationController)?.context?.settings.language ?? .ru
         splashStatusLabel.text = Strings.t("loading", language: language)
-        show(.map)
+        show(.batyr)
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(1300))
             UIView.animate(withDuration: 0.5, animations: {

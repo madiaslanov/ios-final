@@ -5,3 +5,4 @@ python-dotenv
 pydub
 openai
 gunicorn
+fish-audio-sdk>=1.9.0

@@ -59,5 +59,6 @@
   "micDenied": "Could not access the microphone. Please allow it in Settings.",
   "uploadCamera": "Take Photo",
   "uploadLibrary": "Choose from Library",
-  "askBatyr": "Ask the batyr"
+  "askBatyr": "Ask the batyr",
+  "batyrSpeech": "I am a knight. Ask me a question."
 }

@@ -65,13 +65,13 @@
 			);
 			dependencies = (
 			);
-			packageProductDependencies = (
-				A10000000000000000000011 /* Kingfisher */,
-			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000004 /* BatyrAI */,
 			);
 			name = BatyrAI;
+			packageProductDependencies = (
+				A10000000000000000000011 /* Kingfisher */,
+			);
 			productName = BatyrAI;
 			productReference = A10000000000000000000003 /* BatyrAI.app */;
 			productType = "com.apple.product-type.application";
@@ -183,6 +183,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Batyr AI uses the camera so you can take a portrait and become a batyr.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Batyr AI uses the microphone so you can ask the batyr a question.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Batyr AI uses your photos so you can choose a portrait.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Batyr AI transcribes your question so the batyr can answer it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -219,6 +220,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Batyr AI uses the camera so you can take a portrait and become a batyr.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Batyr AI uses the microphone so you can ask the batyr a question.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Batyr AI uses your photos so you can choose a portrait.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Batyr AI transcribes your question so the batyr can answer it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;

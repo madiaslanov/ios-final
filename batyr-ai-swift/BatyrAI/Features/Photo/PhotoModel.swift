@@ -19,6 +19,8 @@ final class PhotoModel {
 
     private var jobID: String?
     private var pollTask: Task<Void, Never>?
+    private var resultTask: Task<Void, Never>?
+    private var attemptedResultLoad = false
     private var pendingJobID: String?
     private let defaults = UserDefaults.standard
 
@@ -114,6 +116,9 @@ final class PhotoModel {
     private func clear(keepGender: Bool) {
         pollTask?.cancel()
         pollTask = nil
+        resultTask?.cancel()
+        resultTask = nil
+        attemptedResultLoad = false
         step = .upload
         preview = nil
         photoData = nil
@@ -130,6 +135,21 @@ final class PhotoModel {
         defaults.removeObject(forKey: Self.jobKey)
         defaults.removeObject(forKey: Self.resultKey)
         try? FileManager.default.removeItem(at: Self.previewFile)
+        try? FileManager.default.removeItem(at: Self.resultFile)
+    }
+
+    func loadResultIfNeeded() {
+        guard resultImage == nil, resultURL != nil, !attemptedResultLoad else { return }
+        attemptedResultLoad = true
+        resultTask = Task { [weak self] in
+            guard let self else { return }
+            defer { self.resultTask = nil }
+            guard let image = try? await self.fetchImage() else { return }
+            self.resultImage = image
+            if let data = image.jpegData(compressionQuality: 0.9) {
+                try? data.write(to: Self.resultFile, options: .atomic)
+            }
+        }
     }
 
     private func restore() {
@@ -139,6 +159,7 @@ final class PhotoModel {
         if let storedResult, let url = URL(string: storedResult), storedPreview != nil {
             preview = storedPreview
             resultURL = url
+            resultImage = UIImage(data: (try? Data(contentsOf: Self.resultFile)) ?? Data())
             step = .result
             loading = false
             savedNotice = ""
@@ -189,6 +210,9 @@ final class PhotoModel {
                 return
             }
             resultImage = image
+            if let data = image.jpegData(compressionQuality: 0.9) {
+                try? data.write(to: Self.resultFile, options: .atomic)
+            }
             try await PortraitDelivery.save(image)
             savedNotice = Strings.t("photoSaved", language: language)
             await PortraitDelivery.notify(
@@ -220,9 +244,17 @@ final class PhotoModel {
     private static let resultKey = "batyr_result_url"
 
     private static var previewFile: URL {
+        supportFile("batyr-preview.jpg")
+    }
+
+    private static var resultFile: URL {
+        supportFile("batyr-result.jpg")
+    }
+
+    private static func supportFile(_ name: String) -> URL {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appendingPathComponent("batyr-preview.jpg")
+        return directory.appendingPathComponent(name)
     }
 
     private static func jpegData(from data: Data) -> Data {

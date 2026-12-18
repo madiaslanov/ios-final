@@ -21,20 +21,19 @@ final class HomeViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        ControlChrome.capsule(themeButton)
-        ControlChrome.capsule(languageButton)
+        ControlChrome.capsule(themeButton, insets: NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+        ControlChrome.capsule(languageButton, insets: NSDirectionalEdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
         ControlChrome.menuPanel(themeMenu)
         ControlChrome.menuPanel(languageMenu)
+        characterView.isUserInteractionEnabled = true
+        characterView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(characterTapped)))
         characterView.contentMode = .scaleAspectFit
         characterView.layer.shadowColor = UIColor.black.cgColor
         characterView.layer.shadowOpacity = 0.28
         characterView.layer.shadowRadius = 18
         characterView.layer.shadowOffset = CGSize(width: 0, height: 10)
         [themeKZButton, themeRUButton, themeENButton, languageKZButton, languageRUButton, languageENButton].forEach {
-            $0.configuration = nil
-            $0.setTitleColor(.white, for: .normal)
-            $0.contentHorizontalAlignment = .left
-            $0.titleLabel?.font = .systemFont(ofSize: 14)
+            $0.contentHorizontalAlignment = .leading
         }
         relay.watch { [weak self] in self?.render() }
     }
@@ -45,6 +44,14 @@ final class HomeViewController: UIViewController {
         let fitted = min(characterView.bounds.width, characterView.bounds.height * aspect)
         let nudge = fitted * (context?.settings.theme.horizontalNudge ?? 0)
         characterView.transform = CGAffineTransform(translationX: nudge, y: 0)
+    }
+
+    @objc private func characterTapped() {
+        guard let context else { return }
+        let settings = context.settings
+        Task {
+            await context.home.ask(theme: settings.theme, interface: settings.language, initData: settings.telegramInitData)
+        }
     }
 
     @IBAction private func toggleTheme() {
@@ -77,28 +84,42 @@ final class HomeViewController: UIViewController {
         languageMenu.isHidden = true
     }
 
+    private func menuRow(_ button: UIButton, title: String, image: UIImage?, selected: Bool, inset: CGFloat) {
+        var config = UIButton.Configuration.plain()
+        config.title = title
+        config.image = image
+        config.imagePlacement = .leading
+        config.imagePadding = 10
+        config.baseForegroundColor = .white
+        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: inset, bottom: 0, trailing: inset)
+        config.background.backgroundColor = selected ? BatyrPalette.menuSelect : .clear
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = selected ? .boldSystemFont(ofSize: 14) : .systemFont(ofSize: 14)
+            return outgoing
+        }
+        button.configuration = config
+    }
+
     private func render() {
         guard let context else { return }
         let settings = context.settings
         backgroundView.image = UIImage(named: settings.theme.backgroundImage)
         characterView.image = UIImage(named: settings.theme.batyrImage)
-        themeButton.setTitle("\(settings.theme.title(language: settings.language))  \(themeOpen ? "▲" : "▼")", for: .normal)
+        let listening = context.home.isRecording || context.home.isProcessing
+        characterView.alpha = listening ? 0.72 : 1
+        themeButton.setTitle("\(settings.theme.title(language: settings.language))   \(themeOpen ? "▲" : "▼")", for: .normal)
         languageButton.setImage(ControlChrome.flag("flag-\(settings.language.rawValue)"), for: .normal)
-        languageButton.setTitle(languageOpen ? " ▲" : " ▼", for: .normal)
+        languageButton.setTitle(languageOpen ? "▲" : "▼", for: .normal)
         let themeButtons = [themeKZButton, themeRUButton, themeENButton]
         for (index, theme) in CharacterTheme.allCases.enumerated() {
             guard themeButtons.indices.contains(index), let button = themeButtons[index] else { continue }
-            button.setTitle(theme.title(language: settings.language), for: .normal)
-            button.titleLabel?.font = settings.theme == theme ? .boldSystemFont(ofSize: 14) : .systemFont(ofSize: 14)
-            button.backgroundColor = settings.theme == theme ? BatyrPalette.menuSelect : .clear
+            menuRow(button, title: theme.title(language: settings.language), image: nil, selected: settings.theme == theme, inset: 16)
         }
         let languageButtons = [languageKZButton, languageRUButton, languageENButton]
         for (index, language) in AppLanguage.allCases.enumerated() {
             guard languageButtons.indices.contains(index), let button = languageButtons[index] else { continue }
-            button.setTitle("  \(language.shortTitle)", for: .normal)
-            button.setImage(ControlChrome.flag("flag-\(language.rawValue)"), for: .normal)
-            button.titleLabel?.font = settings.language == language ? .boldSystemFont(ofSize: 14) : .systemFont(ofSize: 14)
-            button.backgroundColor = settings.language == language ? BatyrPalette.menuSelect : .clear
+            menuRow(button, title: language.shortTitle, image: ControlChrome.flag("flag-\(language.rawValue)"), selected: settings.language == language, inset: 14)
         }
         view.setNeedsLayout()
         if context.home.isAlertPresented {
