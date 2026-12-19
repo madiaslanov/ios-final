@@ -42,6 +42,7 @@
   "stop": "🔇 Stop",
   "regionBatyrs": "Batyrs of this region",
   "regionEvents": "Important Historical Events",
+  "back": "Back",
   "assistantTitle": "AI Assistant Batyr",
   "assistantPlaceholder": "Ask your history question...",
   "thinking": "Thinking...",
@@ -60,5 +61,11 @@
   "uploadCamera": "Take Photo",
   "uploadLibrary": "Choose from Library",
   "askBatyr": "Ask the batyr",
-  "batyrSpeech": "I am a knight. Ask me a question."
+  "batyrSpeech": "I am a knight. Ask me a question.",
+  "voiceIdle": "Tap the character and ask a question",
+  "voiceListening": "Speak. When you finish, pause or tap again",
+  "voiceSpeaking": "Speaking. Tap to stop",
+  "voiceTooShort": "That was too short. Tap and ask again",
+  "voiceUnheard": "I did not catch that. Tap and ask again",
+  "voiceTapHint": "Start a question, stop recording, or stop speech"
 }

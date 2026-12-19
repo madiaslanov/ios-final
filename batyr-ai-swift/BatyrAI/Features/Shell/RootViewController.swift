@@ -64,7 +64,7 @@ final class RootViewController: UIViewController {
         sizedBar = true
         barHeight.constant = view.bounds.height >= 850 ? 109 : 80
         mapContainer.clipsToBounds = true
-        homeContainer.clipsToBounds = true
+        homeContainer.clipsToBounds = false
         photoContainer.clipsToBounds = true
     }
 

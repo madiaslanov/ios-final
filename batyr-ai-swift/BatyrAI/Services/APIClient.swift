@@ -168,22 +168,13 @@ struct APIClient: Sendable {
     }
 
     private func url(path: String, query: [URLQueryItem]) throws -> URL {
-        guard var components = URLComponents(url: try localBaseURL(), resolvingAgainstBaseURL: false) else {
+        guard var components = URLComponents(url: try ServerEndpoint.baseURL(), resolvingAgainstBaseURL: false) else {
             throw APIError.invalidResponse
         }
         components.path = path
         if !query.isEmpty {
             components.queryItems = query
         }
-        guard let url = components.url else { throw APIError.invalidResponse }
-        return url
-    }
-
-    private func localBaseURL() throws -> URL {
-        var components = URLComponents()
-        components.scheme = "http"
-        components.host = "127.0.0.1"
-        components.port = 8080
         guard let url = components.url else { throw APIError.invalidResponse }
         return url
     }

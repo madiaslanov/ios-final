@@ -15,7 +15,7 @@ services:
       context: ./local-piapi
     container_name: batyr-piapi-local
     environment:
-      PUBLIC_BASE_URL: http://127.0.0.1:8080
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:8080}
     networks:
       - batyr-local
 

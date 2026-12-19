@@ -147,7 +147,7 @@
                             <constraint firstItem="r-homeBox" firstAttribute="top" secondItem="r-mapBox" secondAttribute="top" id="r-ht"/>
                             <constraint firstItem="r-homeBox" firstAttribute="leading" secondItem="r-mapBox" secondAttribute="leading" id="r-hl"/>
                             <constraint firstItem="r-homeBox" firstAttribute="trailing" secondItem="r-mapBox" secondAttribute="trailing" id="r-hr"/>
-                            <constraint firstItem="r-homeBox" firstAttribute="bottom" secondItem="r-mapBox" secondAttribute="bottom" id="r-hb"/>
+                            <constraint firstItem="r-homeBox" firstAttribute="bottom" secondItem="r-bar" secondAttribute="top" constant="2" id="r-hb"/>
                             <constraint firstItem="r-photoBox" firstAttribute="top" secondItem="r-mapBox" secondAttribute="top" id="r-pt"/>
                             <constraint firstItem="r-photoBox" firstAttribute="leading" secondItem="r-mapBox" secondAttribute="leading" id="r-pl"/>
                             <constraint firstItem="r-photoBox" firstAttribute="trailing" secondItem="r-mapBox" secondAttribute="trailing" id="r-pr"/>
@@ -513,7 +513,7 @@
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="h-safe"/>
-                        <color key="backgroundColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.5960784314" green="0.4941176471" blue="0.3176470588" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="h-bg" firstAttribute="top" secondItem="hView" secondAttribute="top" id="h-bgt"/>
                             <constraint firstItem="h-bg" firstAttribute="leading" secondItem="hView" secondAttribute="leading" id="h-bgl"/>
@@ -955,7 +955,7 @@
                             <constraint firstItem="d-overlay" firstAttribute="leading" secondItem="dView" secondAttribute="leading" id="d-ol"/>
                             <constraint firstItem="d-overlay" firstAttribute="trailing" secondItem="dView" secondAttribute="trailing" id="d-or"/>
                             <constraint firstItem="d-overlay" firstAttribute="bottom" secondItem="dView" secondAttribute="bottom" id="d-ob"/>
-                            <constraint firstItem="d-table" firstAttribute="top" secondItem="dView" secondAttribute="top" id="d-tt"/>
+                            <constraint firstItem="d-table" firstAttribute="top" secondItem="d-backBtn" secondAttribute="bottom" constant="12" id="d-tt"/>
                             <constraint firstItem="d-table" firstAttribute="leading" secondItem="dView" secondAttribute="leading" constant="16" id="d-tl"/>
                             <constraint firstItem="d-table" firstAttribute="trailing" secondItem="dView" secondAttribute="trailing" constant="-16" id="d-tr"/>
                             <constraint firstItem="d-table" firstAttribute="bottom" secondItem="dView" secondAttribute="bottom" id="d-tb"/>

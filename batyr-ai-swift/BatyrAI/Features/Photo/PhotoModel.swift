@@ -89,7 +89,8 @@ final class PhotoModel {
                     if let message = status.message, !message.isEmpty {
                         self.loadingMessage = message
                     }
-                    if status.status == "completed", let url = status.resultURL {
+                    if status.status == "completed", let rawURL = status.resultURL {
+                        let url = ServerEndpoint.reachable(rawURL)
                         self.resultURL = url
                         self.loading = false
                         self.defaults.set(url.absoluteString, forKey: Self.resultKey)
@@ -158,7 +159,7 @@ final class PhotoModel {
         let storedPreview = UIImage(data: (try? Data(contentsOf: Self.previewFile)) ?? Data())
         if let storedResult, let url = URL(string: storedResult), storedPreview != nil {
             preview = storedPreview
-            resultURL = url
+            resultURL = ServerEndpoint.reachable(url)
             resultImage = UIImage(data: (try? Data(contentsOf: Self.resultFile)) ?? Data())
             step = .result
             loading = false

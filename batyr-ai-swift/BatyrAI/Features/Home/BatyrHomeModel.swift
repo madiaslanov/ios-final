@@ -7,6 +7,8 @@ final class BatyrHomeModel {
     var credits: Int?
     var isRecording = false
     var isProcessing = false
+    var isSpeaking = false
+    var notice = ""
     var history: [ChatTurn] = []
     var replyText = ""
     var sessionLog = ""
@@ -34,6 +36,9 @@ final class BatyrHomeModel {
                 guard let self else { return }
                 await self.finishRecording(language: self.activeLanguage, initData: self.activeInitData)
             }
+        }
+        player.onFinish = { [weak self] in
+            self?.isSpeaking = false
         }
     }
 
@@ -63,17 +68,24 @@ final class BatyrHomeModel {
         activeTheme = theme
         activeLanguage = interface
         activeInitData = initData
-        if player.isPlaying {
-            player.stop()
-            speakToken += 1
+        if isSpeaking {
+            stopSpeaking()
+            return
         }
-        deviceSpeaker.stop()
+        if isProcessing { return }
         if isRecording {
             await finishRecording(language: interface, initData: initData)
-        } else if !isProcessing {
+        } else {
             note("Слушаю вопрос…")
             await startRecording()
         }
+    }
+
+    func stopSpeaking() {
+        speakToken += 1
+        player.stop()
+        deviceSpeaker.stop()
+        isSpeaking = false
     }
 
     func speak(theme: CharacterTheme, interface: AppLanguage, initData: String) async {
@@ -129,6 +141,8 @@ final class BatyrHomeModel {
         do {
             try recorder.start()
             isRecording = true
+            notice = ""
+            replyText = ""
             note("Запись началась")
         } catch {
             note("Запись: \(error.localizedDescription)")
@@ -146,6 +160,7 @@ final class BatyrHomeModel {
         note("Запись: \(data.count) байт")
         guard data.count > 500 else {
             note("Запись слишком короткая, вопрос не отправлен")
+            notice = "short"
             return
         }
         isProcessing = true
@@ -161,6 +176,7 @@ final class BatyrHomeModel {
             guard !heard.isEmpty else {
                 note("Ответ: пусто")
                 note("Озвучка: не вызвана")
+                notice = "unheard"
                 return
             }
             answer = Self.localAnswer(question: heard, voice: voice)
@@ -220,27 +236,31 @@ final class BatyrHomeModel {
             guard token == speakToken else { return }
             guard (200..<300).contains(exchange.status) else {
                 note("Озвучка: HTTP \(exchange.status) \(Self.engine(exchange))\(Self.excerpt(exchange.data))")
-                let spoken = await deviceSpeaker.speak(text, language: voice)
-                guard token == speakToken else { return }
-                note("Озвучка: устройство \(spoken), завершена")
+                await speakOnDevice(text, voice: voice, token: token)
                 return
             }
             note("Озвучка: HTTP \(exchange.status) \(Self.engine(exchange))\(exchange.data.count) байт")
             if Self.excerpt(exchange.data).isEmpty, exchange.data.count > 1000 {
                 try player.play(data: exchange.data)
+                isSpeaking = true
                 note("Озвучка: воспроизведение с сервера")
                 return
             }
             note("Озвучка сервера без звука, говорю на устройстве")
-            let spoken = await deviceSpeaker.speak(text, language: voice)
-            guard token == speakToken else { return }
-            note("Озвучка: устройство \(spoken), завершена")
+            await speakOnDevice(text, voice: voice, token: token)
         } catch {
             guard token == speakToken else { return }
             note("Озвучка: \(error.localizedDescription)")
-            let spoken = await deviceSpeaker.speak(text, language: voice)
-            note("Озвучка: устройство \(spoken), завершена")
+            await speakOnDevice(text, voice: voice, token: token)
         }
+    }
+
+    private func speakOnDevice(_ text: String, voice: AppLanguage, token: Int) async {
+        isSpeaking = true
+        let spoken = await deviceSpeaker.speak(text, language: voice)
+        guard token == speakToken else { return }
+        isSpeaking = false
+        note("Озвучка: устройство \(spoken), завершена")
     }
 
     private func note(_ line: String) {

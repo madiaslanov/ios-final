@@ -43,6 +43,6 @@ final class BatyrCell: UITableViewCell {
         let placeholder = UIImage(systemName: "person.fill")
         portraitView.image = placeholder
         guard let raw = batyr.image, let url = URL(string: raw) else { return }
-        portraitView.kf.setImage(with: url, placeholder: placeholder)
+        portraitView.kf.setImage(with: ServerEndpoint.reachable(url), placeholder: placeholder)
     }
 }

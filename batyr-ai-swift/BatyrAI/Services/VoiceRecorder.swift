@@ -6,9 +6,10 @@ final class VoiceRecorder: @unchecked Sendable {
     private var audioFile: AVAudioFile?
     private let stateLock = NSLock()
     private var lastSound = Date()
+    private var heardSpeech = false
     private var stopped = false
     private var didRequestStop = false
-    private var silenceSeconds: TimeInterval = 1.5
+    private var silenceSeconds: TimeInterval = 2
     private var outputURL: URL?
     var onAutoStop: (@Sendable () -> Void)?
 
@@ -20,7 +21,7 @@ final class VoiceRecorder: @unchecked Sendable {
         }
     }
 
-    func start(silenceSeconds: TimeInterval = 1.5) throws {
+    func start(silenceSeconds: TimeInterval = 2) throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetoothHFP])
         try session.setActive(true)
@@ -40,6 +41,7 @@ final class VoiceRecorder: @unchecked Sendable {
         didRequestStop = false
         self.silenceSeconds = silenceSeconds
         lastSound = Date()
+        heardSpeech = false
         stateLock.unlock()
 
         input.removeTap(onBus: 0)
@@ -74,9 +76,10 @@ final class VoiceRecorder: @unchecked Sendable {
         stateLock.lock()
         if loud {
             lastSound = Date()
+            heardSpeech = true
         }
         let silentFor = Date().timeIntervalSince(lastSound)
-        let shouldStop = !loud && silentFor >= silenceSeconds && !didRequestStop
+        let shouldStop = heardSpeech && !loud && silentFor >= silenceSeconds && !didRequestStop
         if shouldStop {
             didRequestStop = true
         }
